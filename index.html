@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HSK 1 · 500 từ — Học và kiểm tra</title>
+</head>
+<body>
+<style>
+:root{
+  --paper:#EDEEE9;
+  --card:#F8F9F6;
+  --ink:#131715;
+  --ink-2:#464E49;
+  --ink-3:#727A74;
+  --indigo:#23407A;
+  --indigo-soft:#E4E8F1;
+  --cinnabar:#B23A2E;
+  --cinnabar-soft:#F3E3E0;
+  --jade:#2E6B54;
+  --jade-soft:#E0EBE5;
+  --rule:#D2D7CD;
+  --rule-soft:#E2E6DD;
+  --shadow:0 1px 2px rgba(19,23,21,.05), 0 8px 24px -12px rgba(19,23,21,.18);
+
+  --han: "Songti SC","STSong","SimSun","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC",serif;
+  --display: Georgia,"Times New Roman","Nimbus Roman",serif;
+  --ui: ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+
+  --step--1:.8125rem;
+  --step-0:.9375rem;
+  --step-1:1.0625rem;
+  --step-2:1.375rem;
+  --step-3:1.875rem;
+  --maxw:1000px;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--ui);
+  font-size:var(--step-0);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:2px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+/* ---------- thanh trên ---------- */
+.top{position:sticky;top:0;z-index:40;background:rgba(237,238,233,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top__in{max-width:var(--maxw);margin:0 auto;padding:14px 20px 0;display:flex;flex-direction:column;gap:12px}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.brand__mark{
+  font-family:var(--han);font-size:1.05rem;line-height:1;
+  color:var(--cinnabar);border:1.5px solid var(--cinnabar);border-radius:3px;
+  padding:5px 6px 6px;letter-spacing:1px;
+}
+.brand__title{font-family:var(--display);font-size:var(--step-2);margin:0;letter-spacing:-.01em}
+.brand__sub{color:var(--ink-3);font-size:var(--step--1)}
+.brand__spacer{flex:1}
+
+.meter{display:flex;align-items:center;gap:10px;font-size:var(--step--1);color:var(--ink-2);white-space:nowrap}
+.meter__bar{width:120px;height:6px;background:var(--rule-soft);border-radius:99px;overflow:hidden}
+.meter__fill{height:100%;width:0;background:var(--jade);transition:width .35s ease}
+.meter__num{font-variant-numeric:tabular-nums}
+
+.tabs{display:flex;gap:2px}
+.tab{
+  appearance:none;background:none;border:0;border-bottom:2px solid transparent;
+  padding:9px 14px 11px;color:var(--ink-3);font-size:var(--step-0);
+}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--cinnabar);font-weight:600}
+
+/* ---------- ô 田字格 ---------- */
+.cell{
+  position:relative;display:grid;place-items:center;
+  background:var(--card);border:1px solid var(--rule);
+  font-family:var(--han);line-height:1;color:var(--ink);
+}
+.cell::before,.cell::after{content:"";position:absolute;pointer-events:none}
+.cell::before{left:0;right:0;top:50%;border-top:1px dashed var(--rule-soft)}
+.cell::after{top:0;bottom:0;left:50%;border-left:1px dashed var(--rule-soft)}
+.cell span{position:relative;z-index:1;padding:0 2px}
+
+/* ---------- chung ---------- */
+.panel{padding:26px 0 72px}
+.hidden{display:none !important}
+.pin{font-family:var(--ui);color:var(--indigo);letter-spacing:.02em}
+.hv{font-size:var(--step--1);letter-spacing:.09em;text-transform:uppercase;color:var(--cinnabar)}
+.muted{color:var(--ink-3)}
+
+.btn{
+  appearance:none;border:1px solid var(--rule);background:var(--card);
+  padding:8px 14px;border-radius:4px;font-size:var(--step-0);
+  transition:background .15s,border-color .15s;
+}
+.btn:hover{border-color:var(--ink-3)}
+.btn--primary{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.btn--primary:hover{background:#1b3462;border-color:#1b3462}
+.btn--ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.speak{
+  appearance:none;border:1px solid var(--rule);background:var(--card);
+  width:30px;height:30px;border-radius:99px;display:grid;place-items:center;padding:0;color:var(--ink-2);flex:none;
+}
+.speak:hover{color:var(--indigo);border-color:var(--indigo)}
+.speak svg{width:14px;height:14px;display:block}
+
+/* ---------- thanh lọc ---------- */
+.controls{display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
+.search{position:relative;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search input{
+  flex:1;min-width:220px;font:inherit;color:inherit;
+  background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:9px 12px;
+}
+.search input::placeholder{color:var(--ink-3)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{
+  appearance:none;border:1px solid var(--rule);background:transparent;
+  padding:5px 11px;border-radius:99px;font-size:var(--step--1);color:var(--ink-2);
+}
+.chip:hover{border-color:var(--ink-3)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.count{font-size:var(--step--1);color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+/* ---------- lưới từ ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.word{
+  position:relative;text-align:left;background:var(--card);border:1px solid var(--rule);
+  border-radius:5px;padding:12px;display:flex;gap:12px;align-items:center;
+  transition:border-color .15s,transform .15s;
+}
+.word:hover{border-color:var(--indigo);transform:translateY(-1px)}
+.word__cell{width:52px;height:52px;font-size:1.5rem;border-radius:3px;flex:none}
+.word__cell.is-long{font-size:1rem}
+.word__body{min-width:0;display:flex;flex-direction:column;gap:1px}
+.word__pin{font-size:var(--step--1);color:var(--indigo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.word__mean{font-size:var(--step-0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.word__dot{position:absolute;top:8px;right:8px;width:6px;height:6px;border-radius:99px;background:var(--jade)}
+.word.is-known{background:var(--jade-soft);border-color:#BFD5C9}
+
+.empty{padding:56px 0;text-align:center;color:var(--ink-3)}
+
+/* ---------- hộp chi tiết ---------- */
+.sheet{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px}
+.sheet__scrim{position:absolute;inset:0;background:rgba(19,23,21,.35)}
+.sheet__box{
+  position:relative;width:min(560px,100%);max-height:85vh;overflow:auto;
+  background:var(--paper);border:1px solid var(--rule);border-radius:6px;box-shadow:var(--shadow);
+  padding:24px;
+}
+.sheet__close{position:absolute;top:12px;right:12px;background:none;border:0;color:var(--ink-3);font-size:1.25rem;line-height:1;padding:6px}
+.sheet__close:hover{color:var(--ink)}
+.detail__head{display:flex;gap:18px;align-items:flex-start;margin-bottom:18px}
+.detail__cell{width:96px;height:96px;font-size:2.6rem;border-radius:4px;flex:none}
+.detail__cell.is-long{font-size:1.5rem}
+.detail__meta{display:flex;flex-direction:column;gap:5px;padding-top:4px;min-width:0}
+.detail__pinrow{display:flex;align-items:center;gap:9px}
+.detail__pin{font-size:var(--step-2);color:var(--indigo)}
+.detail__mean{font-family:var(--display);font-size:var(--step-1)}
+.detail__tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.tag{font-size:var(--step--1);border:1px solid var(--rule);border-radius:3px;padding:1px 7px;color:var(--ink-2)}
+
+.block{border-top:1px solid var(--rule);padding-top:14px;margin-top:14px}
+.block__lab{font-size:var(--step--1);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:7px}
+.ex{background:var(--card);border-left:2px solid var(--cinnabar);padding:11px 14px;border-radius:0 4px 4px 0}
+.ex__h{font-family:var(--han);font-size:var(--step-1);margin-bottom:3px}
+.ex__p{font-size:var(--step--1);color:var(--indigo);margin-bottom:3px}
+.ex__v{font-size:var(--step-0);color:var(--ink-2)}
+.sheet__foot{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+
+/* ---------- thẻ ghi nhớ ---------- */
+.deck{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.deck__bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.flash{
+  position:relative;width:100%;min-height:330px;background:var(--card);
+  border:1px solid var(--rule);border-radius:6px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:28px 24px;text-align:center;cursor:pointer;
+}
+.flash__cell{width:130px;height:130px;font-size:3.4rem;border-radius:4px}
+.flash__cell.is-long{font-size:1.9rem}
+.flash__hint{font-size:var(--step--1);color:var(--ink-3)}
+.flash__back{display:flex;flex-direction:column;gap:12px;align-items:center;width:100%}
+.flash__mean{font-family:var(--display);font-size:var(--step-2);line-height:1.35}
+.flash__use{font-size:var(--step-0);color:var(--ink-2);max-width:42ch}
+.flash__ex{width:100%;text-align:left}
+.deck__acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.deck__done{text-align:center;padding:48px 20px}
+
+/* ---------- kiểm tra ---------- */
+.quiz{max-width:600px;margin:0 auto}
+.setup{display:flex;flex-direction:column;gap:20px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field__lab{font-size:var(--step--1);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;font-size:var(--step--1);color:var(--ink-3)}
+.qhead__bar{flex:1;height:3px;background:var(--rule-soft);border-radius:99px;overflow:hidden;margin:0 4px}
+.qhead__fill{height:100%;background:var(--indigo);transition:width .3s ease}
+.qnum{font-variant-numeric:tabular-nums}
+.qprompt{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:22px;text-align:center}
+.qprompt__cell{width:118px;height:118px;font-size:3rem;border-radius:4px}
+.qprompt__cell.is-long{font-size:1.7rem}
+.qprompt__text{font-family:var(--display);font-size:var(--step-3);line-height:1.25;text-wrap:balance;max-width:20ch}
+.qprompt__pin{font-size:var(--step-3);color:var(--indigo)}
+.qprompt__lab{font-size:var(--step--1);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{
+  display:flex;align-items:center;gap:12px;text-align:left;width:100%;
+  background:var(--card);border:1px solid var(--rule);border-radius:5px;padding:12px 14px;
+  transition:border-color .12s,background .12s;
+}
+.opt:hover:not(:disabled){border-color:var(--indigo)}
+.opt__key{
+  flex:none;width:22px;height:22px;border:1px solid var(--rule);border-radius:3px;
+  display:grid;place-items:center;font-size:var(--step--1);color:var(--ink-3);
+}
+.opt__txt{flex:1;min-width:0}
+.opt__txt .han{font-family:var(--han);font-size:var(--step-2)}
+.opt.is-right{background:var(--jade-soft);border-color:var(--jade)}
+.opt.is-right .opt__key{border-color:var(--jade);color:var(--jade)}
+.opt.is-wrong{background:var(--cinnabar-soft);border-color:var(--cinnabar)}
+.opt.is-wrong .opt__key{border-color:var(--cinnabar);color:var(--cinnabar)}
+.opt:disabled{cursor:default}
+.qfoot{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+.verdict{font-size:var(--step-0)}
+.verdict--ok{color:var(--jade)}
+.verdict--no{color:var(--cinnabar)}
+
+.score{text-align:center;padding:12px 0 26px}
+.score__seal{
+  width:104px;height:104px;margin:0 auto 18px;border:2.5px solid var(--cinnabar);border-radius:6px;
+  display:grid;place-items:center;color:var(--cinnabar);font-family:var(--han);
+  font-size:2.1rem;line-height:1.05;letter-spacing:2px;
+}
+.score__num{font-family:var(--display);font-size:2.4rem;font-variant-numeric:tabular-nums}
+.score__lab{color:var(--ink-3);font-size:var(--step-0)}
+.review{margin-top:26px;text-align:left}
+.review__item{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}
+.review__cell{width:44px;height:44px;font-size:1.3rem;border-radius:3px;flex:none}
+.review__cell.is-long{font-size:.9rem}
+
+@media (max-width:560px){
+  .brand__sub{display:none}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(142px,1fr))}
+  .detail__head{gap:14px}
+  .detail__cell{width:76px;height:76px;font-size:2rem}
+}
+</style>
+
+<header class="top">
+  <div class="top__in">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">一级</span>
+      <h1 class="brand__title">500 từ vựng HSK 1</h1>
+      <span class="brand__sub">Chuẩn HSK 3.0 (2021)</span>
+      <span class="brand__spacer"></span>
+      <div class="meter">
+        <span class="meter__num" id="meterTxt">0 / 0</span>
+        <span class="meter__bar"><span class="meter__fill" id="meterFill"></span></span>
+        <span>đã thuộc</span>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Chế độ học">
+      <button class="tab" role="tab" id="tab-list" aria-selected="true" aria-controls="p-list">Từ vựng</button>
+      <button class="tab" role="tab" id="tab-card" aria-selected="false" aria-controls="p-card">Thẻ ghi nhớ</button>
+      <button class="tab" role="tab" id="tab-quiz" aria-selected="false" aria-controls="p-quiz">Kiểm tra</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= TỪ VỰNG ================= -->
+  <section class="panel" id="p-list" role="tabpanel" aria-labelledby="tab-list">
+    <div class="controls">
+      <div class="search">
+        <input id="q" type="search" placeholder="Tìm chữ Hán, pinyin, nghĩa hoặc âm Hán-Việt…" aria-label="Tìm từ">
+        <span class="count" id="cnt"></span>
+      </div>
+      <div class="chips" id="cats"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty hidden" id="noHit">Không tìm thấy từ nào khớp.</p>
+  </section>
+
+  <!-- ================= THẺ GHI NHỚ ================= -->
+  <section class="panel hidden" id="p-card" role="tabpanel" aria-labelledby="tab-card">
+    <div class="deck">
+      <div class="deck__bar">
+        <div class="chips" id="deckScope"></div>
+        <span class="count" id="deckCnt"></span>
+      </div>
+
+      <div id="deckMain">
+        <div class="flash" id="flash" tabindex="0" role="button" aria-label="Nhấn để lật thẻ"></div>
+        <div class="deck__acts" style="margin-top:16px">
+          <button class="btn" id="fPrev">← Trước</button>
+          <button class="btn" id="fLater">Cần ôn lại</button>
+          <button class="btn btn--primary" id="fKnow">Đã thuộc</button>
+          <button class="btn" id="fNext">Sau →</button>
+        </div>
+        <p class="flash__hint" style="text-align:center;margin-top:14px">
+          Phím tắt: <b>Space</b> lật thẻ · <b>←</b> <b>→</b> chuyển thẻ · <b>K</b> đánh dấu đã thuộc
+        </p>
+      </div>
+
+      <div class="deck__done hidden" id="deckDone">
+        <p class="muted">Bộ thẻ này đang trống — bạn đã thuộc hết rồi, hoặc chưa có từ nào trong phạm vi đã chọn.</p>
+        <button class="btn" id="deckReset" style="margin-top:14px">Học lại tất cả</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KIỂM TRA ================= -->
+  <section class="panel hidden" id="p-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+    <div class="quiz">
+
+      <div class="setup" id="qSetup">
+        <div class="field">
+          <span class="field__lab">Dạng câu hỏi</span>
+          <div class="chips" id="qMode"></div>
+        </div>
+        <div class="field">
+          <span class="field__lab">Phạm vi từ</span>
+          <div class="chips" id="qScope"></div>
+        </div>
+        <div class="field">
+          <span class="field__lab">Chủ đề</span>
+          <div class="chips" id="qCat"></div>
+        </div>
+        <div class="field">
+          <span class="field__lab">Số câu</span>
+          <div class="chips" id="qLen"></div>
+        </div>
+        <div>
+          <button class="btn btn--primary" id="qStart">Bắt đầu kiểm tra</button>
+          <span class="count" id="qPool" style="margin-left:10px"></span>
+        </div>
+      </div>
+
+      <div class="hidden" id="qRun">
+        <div class="qhead">
+          <span class="qnum" id="qNum"></span>
+          <span class="qhead__bar"><span class="qhead__fill" id="qFill"></span></span>
+          <span class="qnum" id="qScore"></span>
+        </div>
+        <div class="qprompt" id="qPrompt"></div>
+        <div class="opts" id="qOpts"></div>
+        <div class="qfoot">
+          <span class="verdict" id="qVerdict"></span>
+          <button class="btn btn--primary hidden" id="qNext">Câu tiếp →</button>
+        </div>
+      </div>
+
+      <div class="hidden" id="qDone"></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="sheet hidden" id="sheet" role="dialog" aria-modal="true" aria-label="Chi tiết từ">
+  <div class="sheet__scrim" id="sheetScrim"></div>
+  <div class="sheet__box" id="sheetBox"></div>
+</div>
+
+<script>
+/* ============================================================
+   DỮ LIỆU — HSK 3.0 cấp 1
+   W(hán, pinyin, hán-việt, nghĩa, từ loại, chủ đề, cách dùng,
+     ví dụ-hán, ví dụ-pinyin, ví dụ-việt)
+   ============================================================ */
+const CATS = {
+  so:"Số & lượng từ", ng:"Người & gia đình", tg:"Thời gian", an:"Ăn uống",
+  dv:"Đồ vật & sự vật", dd:"Địa điểm & đi lại", hc:"Học tập", dt:"Động từ",
+  tt:"Tính từ & trạng thái", gt:"Giao tiếp", np:"Ngữ pháp & hư từ"
+};
+
+function W(h,p,hv,m,t,c,u,eh,ep,ev){return {h,p,hv,m,t,c,u,eh,ep,ev};}
+
+const WORDS = [
+W("爱","ài","ÁI","yêu; yêu thích","đt","dt","Kết cấu: 爱 + danh từ (爱爸爸) hoặc 爱 + động từ (爱看书 = hay xem sách). Tình cảm mạnh hơn 喜欢, ít dùng cho vật nhỏ nhặt.","我爱我的妈妈。","Wǒ ài wǒ de māma.","Tôi yêu mẹ của tôi."),
+W("爱好","àihào","ÁI HIẾU","sở thích; yêu thích","dt","gt","Thường làm danh từ với 有 hoặc 是: 你有什么爱好？ / 我的爱好是… Lưu ý 好 ở đây đọc hào (thanh 4), không đọc hǎo.","我的爱好是唱歌。","Wǒ de àihào shì chàng gē.","Sở thích của tôi là hát."),
+W("八","bā","BÁT","tám (số 8)","số từ","so","Đứng trước lượng từ: 八个人, 八点. Khi đi với 百/千 vẫn giữ nguyên: 八百. Người Trung Quốc coi 八 là số may vì gần âm với 发.","我家有八口人。","Wǒ jiā yǒu bā kǒu rén.","Nhà tôi có tám người."),
+W("爸爸","bàba","BA BA","bố; ba","dt","ng","Chữ thứ hai đọc nhẹ (khinh thanh). Khi nói với người ngoài thường thêm sở hữu: 我爸爸; gọi trực tiếp thì chỉ cần 爸爸.","我爸爸是老师。","Wǒ bàba shì lǎoshī.","Bố tôi là giáo viên."),
+W("吧","ba","BA","nhé; đi; nhỉ (trợ từ cuối câu)","trợ từ","np","Đặt cuối câu để đề nghị, rủ rê (我们走吧) hoặc phỏng đoán (你是学生吧？). Khác 吗: 吧 không dùng cho câu hỏi cần trả lời có/không.","我们一起去吧。","Wǒmen yìqǐ qù ba.","Chúng ta cùng đi nhé."),
+W("白","bái","BẠCH","trắng; màu trắng","tt","tt","Làm định ngữ trực tiếp: 白衣服, 白纸; muốn nói riêng màu thì dùng 白色. Cũng có nghĩa 'uổng công': 白去了一趟.","我有一件白衣服。","Wǒ yǒu yí jiàn bái yīfu.","Tôi có một cái áo màu trắng."),
+W("白天","báitiān","BẠCH THIÊN","ban ngày","dt","tg","Làm trạng ngữ đứng đầu câu hoặc sau chủ ngữ: 白天我上课。Trái nghĩa với 晚上; không dùng lượng từ trước nó.","白天我在学校学习。","Báitiān wǒ zài xuéxiào xuéxí.","Ban ngày tôi học ở trường."),
+W("百","bǎi","BÁCH","trăm (số 100)","số từ","so","Phải có 一 phía trước khi đứng một mình: 一百 chứ không nói 百. Số lẻ hàng chục là 0 phải thêm 零: 一百零五.","这本书一百块钱。","Zhè běn shū yìbǎi kuài qián.","Quyển sách này một trăm tệ."),
+W("班","bān","BAN","lớp học; ca làm việc","dt","hc","Chỉ tập thể lớp, khác 课 (tiết học) và 教室 (phòng học). Hay dùng: 我们班, 上班 (đi làm), 下班 (tan làm).","我们班有十个学生。","Wǒmen bān yǒu shí ge xuésheng.","Lớp chúng tôi có mười học sinh."),
+W("半","bàn","BÁN","nửa; rưỡi","số từ","so","Đứng sau giờ để chỉ rưỡi: 八点半. Đứng trước lượng từ để chỉ một nửa: 半个小时, 半杯水.","现在是八点半。","Xiànzài shì bā diǎn bàn.","Bây giờ là tám giờ rưỡi."),
+W("半年","bàn nián","BÁN NIÊN","nửa năm; sáu tháng","cụm từ","tg","年 tự nó là lượng từ nên không thêm 个: nói 半年, không nói 半个年. Thường đi với 了: 学了半年.","我学汉语半年了。","Wǒ xué Hànyǔ bàn nián le.","Tôi học tiếng Trung được nửa năm rồi."),
+W("半天","bàntiān","BÁN THIÊN","nửa ngày; một hồi lâu","dt","tg","Ngoài nghĩa đen nửa ngày, rất hay dùng cường điệu chỉ 'lâu ơi là lâu': 等了半天. Đặt sau động từ làm bổ ngữ thời lượng.","我等了他半天。","Wǒ děng le tā bàntiān.","Tôi đợi anh ấy cả buổi trời."),
+W("帮","bāng","BANG","giúp; giúp đỡ","đt","dt","Kết cấu: 帮 + người + động từ, ví dụ 帮我看看. Người Việt hay quên tân ngữ chỉ người, nói 帮看看 là sai.","我帮你买东西吧。","Wǒ bāng nǐ mǎi dōngxi ba.","Để tôi giúp bạn mua đồ nhé."),
+W("帮忙","bāng máng","BANG MANG","giúp đỡ; giúp một tay","đt","dt","Là ly hợp từ, không mang tân ngữ chỉ người phía sau: nói 帮我的忙 chứ không nói 帮忙我. Có thể chen số lượng: 帮个忙.","请你帮我一个忙。","Qǐng nǐ bāng wǒ yí ge máng.","Xin bạn giúp tôi một việc."),
+W("包","bāo","BAO","túi; cặp; gói lại","dt","dv","Làm danh từ chỉ túi xách, cặp sách (书包, 钱包); làm động từ nghĩa là gói, bọc (包书, 包饺子).","我的包在桌子上。","Wǒ de bāo zài zhuōzi shang.","Cặp của tôi ở trên bàn."),
+W("包子","bāozi","BAO TỬ","bánh bao (có nhân)","dt","an","Lượng từ dùng 个: 一个包子. Phân biệt với 饺子 (sủi cảo) và 馒头 (bánh bao không nhân).","我早上吃了两个包子。","Wǒ zǎoshang chī le liǎng ge bāozi.","Buổi sáng tôi ăn hai cái bánh bao."),
+W("杯","bēi","BÔI","cốc; ly (lượng từ)","lt","so","Lượng từ cho đồ uống: 一杯水, 两杯茶. Không dùng cho vật rắn; bản thân cái cốc phải gọi là 杯子.","我要一杯茶。","Wǒ yào yì bēi chá.","Tôi muốn một ly trà."),
+W("杯子","bēizi","BÔI TỬ","cái cốc; cái ly","dt","dv","Chỉ vật thể cái cốc, dùng lượng từ 个: 一个杯子. Đừng nhầm với lượng từ 杯 trong 一杯水.","桌子上有一个杯子。","Zhuōzi shang yǒu yí ge bēizi.","Trên bàn có một cái cốc."),
+W("北","běi","BẮC","phía bắc; hướng bắc","dt","dd","Ít đứng một mình, thường ghép thành 北边, 北方, 东北. Tiếng Trung nói thứ tự 东南西北, khác tiếng Việt đông tây nam bắc.","我家在北，学校在南。","Wǒ jiā zài běi, xuéxiào zài nán.","Nhà tôi ở phía bắc, trường ở phía nam."),
+W("北边","běibian","BẮC BIÊN","phía bắc; mạn bắc","dt","dd","Kết cấu: A 在 B 的北边. Chữ 边 đọc khinh thanh. Cùng nhóm với 南边, 东边, 西边, 上边, 下边.","学校在我家的北边。","Xuéxiào zài wǒ jiā de běibian.","Trường học ở phía bắc nhà tôi."),
+W("北京","Běijīng","BẮC KINH","Bắc Kinh (thủ đô Trung Quốc)","dt","dd","Danh từ riêng, viết hoa chữ cái đầu pinyin. Thường đi với 去/在/来: 去北京, 在北京工作.","我想去北京看看。","Wǒ xiǎng qù Běijīng kànkan.","Tôi muốn đi Bắc Kinh xem thử."),
+W("本","běn","BẢN","quyển; cuốn (lượng từ)","lt","so","Lượng từ cho sách vở: 一本书, 三本本子. Không dùng cho báo (dùng 张) hay tạp chí lẻ.","我买了三本书。","Wǒ mǎi le sān běn shū.","Tôi mua ba quyển sách."),
+W("本子","běnzi","BẢN TỬ","quyển vở","dt","hc","Chỉ vở ghi chép, dùng lượng từ 本 hoặc 个. Phân biệt với 书 (sách in) và 课本 (sách giáo khoa).","这个本子是我的。","Zhège běnzi shì wǒ de.","Quyển vở này là của tôi."),
+W("比","bǐ","TỶ","so với; hơn (dùng so sánh)","gt","np","Kết cấu: A 比 B + tính từ, ví dụ 我比他高. Không được thêm 很/非常 sau 比; muốn nhấn mạnh dùng 一点儿, 得多 hoặc số lượng cụ thể ở cuối.","我比他大三岁。","Wǒ bǐ tā dà sān suì.","Tôi hơn anh ấy ba tuổi."),
+W("别","bié","BIỆT","đừng; chớ","pt","np","Dùng trong câu cầu khiến phủ định: 别 + động từ, hay thêm 了 ở cuối cho mềm: 别说了. Tương đương 不要 nhưng khẩu ngữ hơn.","请别在这儿吃东西。","Qǐng bié zài zhèr chī dōngxi.","Xin đừng ăn uống ở đây."),
+W("别的","biéde","BIỆT ĐÍCH","cái khác; thứ khác","đại từ","np","Đứng trước danh từ (别的人) hoặc đứng một mình làm tân ngữ (我要别的). Khác 其他 ở chỗ 别的 thiên về khẩu ngữ.","我不要这个，要别的。","Wǒ bú yào zhège, yào biéde.","Tôi không lấy cái này, lấy cái khác."),
+W("别人","biérén","BIỆT NHÂN","người khác","đại từ","ng","Chỉ người ngoài, không bao gồm người nói và người nghe. Sở hữu phải thêm 的: 别人的东西.","这是别人的书。","Zhè shì biérén de shū.","Đây là sách của người khác."),
+W("病","bìng","BỆNH","ốm; bệnh; mắc bệnh","đt","tt","Làm động từ phải có 了: 他病了. Muốn nói đi khám thì dùng 看病, không nói 看医生 theo kiểu tiếng Việt.","他病了，没来上课。","Tā bìng le, méi lái shàng kè.","Anh ấy ốm rồi, không đến lớp."),
+W("病人","bìngrén","BỆNH NHÂN","bệnh nhân; người bệnh","dt","ng","Lượng từ dùng 个 hoặc 位 (lịch sự). Đi kèm 医生, 医院: 医生看病人.","医生在看病人。","Yīshēng zài kàn bìngrén.","Bác sĩ đang khám cho bệnh nhân."),
+W("不大","bú dà","BẤT ĐẠI","không lớn lắm; không mấy khi","cụm từ","tt","Trước tính từ nghĩa là không to; trước động từ nghĩa là ít khi: 我不大喝酒. Chú ý 不 biến thành bú vì 大 mang thanh 4.","这个杯子不大。","Zhège bēizi bú dà.","Cái cốc này không to lắm."),
+W("不对","búduì","BẤT ĐỐI","không đúng; sai rồi","tt","gt","Dùng để phản bác nhẹ nhàng, thường đứng đầu câu: 不对，我说的是明天。Trái nghĩa với 对.","你说的不对。","Nǐ shuō de búduì.","Điều bạn nói không đúng."),
+W("不客气","bú kèqi","BẤT KHÁCH KHÍ","không có gì; đừng khách sáo","cụm từ","gt","Câu đáp lại 谢谢. Cũng dùng khi mời khách tự nhiên: 你别客气. Người Việt hay đáp 没关系 là sai ngữ cảnh, 没关系 dùng đáp lời xin lỗi.","不客气，我们是朋友。","Bú kèqi, wǒmen shì péngyou.","Không có gì, chúng ta là bạn mà."),
+W("不用","búyòng","BẤT DỤNG","không cần; khỏi cần","pt","np","Đứng trước động từ: 不用去. Là dạng phủ định của 要/得 chỉ sự cần thiết, không dùng 不要 để thay vì 不要 mang nghĩa cấm đoán.","你不用来，我自己去。","Nǐ búyòng lái, wǒ zìjǐ qù.","Bạn không cần đến, tôi tự đi."),
+W("不","bù","BẤT","không (phủ định)","pt","np","Phủ định hiện tại, tương lai và thói quen; phủ định quá khứ phải dùng 没. Đọc bú khi đứng trước âm tiết thanh 4: 不是 bú shì.","我不喝茶。","Wǒ bù hē chá.","Tôi không uống trà."),
+W("菜","cài","THÁI","món ăn; rau","dt","an","Chỉ món ăn nói chung (中国菜) và rau. Đi với động từ 做菜 (nấu ăn), 点菜 (gọi món), lượng từ 个 hoặc 盘.","妈妈做的菜很好吃。","Māma zuò de cài hěn hǎochī.","Món mẹ nấu rất ngon."),
+W("茶","chá","TRÀ","trà; chè","dt","an","Đi với 喝: 喝茶; lượng từ là 杯. Không nói 吃茶 theo kiểu tiếng Việt uống trà là ăn trà.","我喜欢喝中国茶。","Wǒ xǐhuan hē Zhōngguó chá.","Tôi thích uống trà Trung Quốc."),
+W("差","chà","SAI","kém; thiếu; tệ","tt","tt","Nghĩa kém chất lượng: 他的汉语很差. Nghĩa thiếu dùng khi xem giờ: 差五分八点 là 8 giờ kém 5 phút, trật tự ngược với tiếng Việt.","现在差五分八点。","Xiànzài chà wǔ fēn bā diǎn.","Bây giờ là tám giờ kém năm."),
+W("常","cháng","THƯỜNG","thường; hay","pt","np","Đứng trước động từ: 他常来. Trong khẩu ngữ hay lặp thành 常常; phủ định thường dùng 不常 chứ ít nói 不常常.","他常来我家。","Tā cháng lái wǒ jiā.","Anh ấy thường đến nhà tôi."),
+W("常常","chángcháng","THƯỜNG THƯỜNG","thường xuyên; hay","pt","np","Đứng trước động từ, không đứng cuối câu như tiếng Việt. Phủ định là 不常, tuyệt đối không nói 不常常.","我常常在家看书。","Wǒ chángcháng zài jiā kàn shū.","Tôi thường xuyên đọc sách ở nhà."),
+W("唱","chàng","XƯỚNG","hát","đt","dt","Thường mang tân ngữ 歌: 唱歌, 唱一首歌. Nhận xét hay dùng bổ ngữ 得: 唱得很好.","她唱得很好。","Tā chàng de hěn hǎo.","Cô ấy hát rất hay."),
+W("唱歌","chàng gē","XƯỚNG CA","hát; ca hát","đt","dt","Là ly hợp từ, muốn thêm bổ ngữ phải tách ra: 唱得很好 hoặc 唱歌唱得很好, không nói 唱歌得很好.","我喜欢唱歌。","Wǒ xǐhuan chàng gē.","Tôi thích hát."),
+W("车","chē","XA","xe (nói chung)","dt","dd","Chỉ chung xe cộ: 汽车, 出租车, 火车. Đi với 坐 (ngồi xe) hoặc 开 (lái xe), lượng từ dùng 辆.","我坐车去学校。","Wǒ zuò chē qù xuéxiào.","Tôi đi xe đến trường."),
+W("车票","chēpiào","XA PHIẾU","vé xe","dt","dd","Lượng từ dùng 张: 两张车票. Cùng nhóm với 飞机票 (vé máy bay), 电影票 (vé xem phim).","我买了两张车票。","Wǒ mǎi le liǎng zhāng chēpiào.","Tôi mua hai vé xe."),
+W("车上","chē shang","XA THƯỢNG","trên xe","cụm từ","dd","Danh từ + 上 tạo cụm chỉ nơi chốn, đứng đầu câu hoặc sau 在: 在车上看书. Chữ 上 đọc khinh thanh.","车上人很多。","Chē shang rén hěn duō.","Trên xe rất đông người."),
+W("车站","chēzhàn","XA TRẠM","bến xe; trạm xe","dt","dd","Chỉ bến xe buýt hoặc bến xe khách; ga tàu là 火车站, bến tàu điện ngầm là 地铁站.","我在车站等你。","Wǒ zài chēzhàn děng nǐ.","Tôi đợi bạn ở bến xe."),
+W("吃","chī","NGẬT","ăn","đt","an","Kết cấu: 吃 + đồ ăn. Uống phải dùng 喝, không dùng 吃 cho nước hay trà. Uống thuốc lại nói 吃药.","我想吃米饭。","Wǒ xiǎng chī mǐfàn.","Tôi muốn ăn cơm."),
+W("吃饭","chī fàn","NGẬT PHẠN","ăn cơm; dùng bữa","đt","an","Ly hợp từ, có thể chen vào giữa: 吃了饭, 吃过饭. Khi đã có tân ngữ cụ thể thì bỏ 饭: 吃面条, không nói 吃饭面条.","我们一起吃饭吧。","Wǒmen yìqǐ chī fàn ba.","Chúng ta cùng đi ăn cơm nhé."),
+W("出","chū","XUẤT","ra; đi ra","đt","dt","Chỉ hướng từ trong ra ngoài, hay ghép 出门, 出去, 出来. Trái nghĩa với 进 (vào).","他早上八点出门。","Tā zǎoshang bā diǎn chū mén.","Anh ấy tám giờ sáng ra khỏi nhà."),
+W("出来","chū lái","XUẤT LAI","đi ra; ra đây","đt","dt","Chỉ chuyển động ra ngoài và hướng về phía người nói. Tân ngữ chỉ nơi chốn phải chen vào giữa: 出教室来.","请你出来一下。","Qǐng nǐ chūlái yíxià.","Bạn ra đây một chút."),
+W("出去","chū qù","XUẤT KHỨ","đi ra ngoài","đt","dt","Chỉ chuyển động ra ngoài và rời xa người nói, ngược với 出来. Địa điểm chen vào giữa: 出门去.","妈妈出去买东西了。","Māma chūqù mǎi dōngxi le.","Mẹ ra ngoài mua đồ rồi."),
+W("穿","chuān","XUYÊN","mặc; đi (giày); xỏ (tất)","đt","dt","Dùng cho quần áo, giày, tất: 穿 + đồ mặc. Đội mũ, đeo kính thì dùng 戴, không dùng 穿.","我穿新衣服。","Wǒ chuān xīn yīfu.","Tôi mặc quần áo mới."),
+W("床","chuáng","SÀNG","giường","dt","dv","Lượng từ là 张: 一张床. Hay đi với 起床 (ngủ dậy) và 在床上 (ở trên giường).","我在床上看书。","Wǒ zài chuáng shang kàn shū.","Tôi nằm trên giường đọc sách."),
+W("次","cì","THỨ","lần; lượt","dt","so","Lượng từ chỉ số lần, đứng sau số từ và sau động từ: 去过一次, 说三次. Không dùng 次 cho người hay đồ vật.","我去过一次中国。","Wǒ qùguo yí cì Zhōngguó.","Tôi từng đi Trung Quốc một lần."),
+W("从","cóng","TÒNG","từ (nơi, thời điểm xuất phát)","gt","np","Kết cấu 从 + địa điểm/thời gian + động từ, hoặc cặp 从…到… (từ… đến…). Lỗi hay gặp là đặt 从 sau động từ.","我从中国来。","Wǒ cóng Zhōngguó lái.","Tôi đến từ Trung Quốc."),
+W("错","cuò","THÁC","sai; nhầm","tt","tt","Thường làm bổ ngữ kết quả sau động từ: 写错了, 说错了, 看错了. Trả lời phủ định câu hỏi đúng sai thì nói 不对 chứ ít nói 不错 (vì 不错 nghĩa là khá tốt).","你写错了。","Nǐ xiě cuò le.","Bạn viết sai rồi."),
+W("打","dǎ","ĐẢ","đánh; chơi; gọi (điện)","đt","dt","Nghĩa gốc là đánh, nhưng chủ yếu gặp trong cụm cố định: 打电话, 打球, 打车, 打开. Nên học cả cụm thay vì học riêng chữ 打.","我们打球吧。","Wǒmen dǎ qiú ba.","Chúng ta chơi bóng đi."),
+W("打车","dǎ chē","ĐẢ XA","đi taxi; bắt xe","đt","dd","Từ li hợp, có thể tách: 打了一个车, 打不到车. Nói 打车去 + nơi đến; đừng nói 打车一个学校.","我打车去学校。","Wǒ dǎ chē qù xuéxiào.","Tôi bắt taxi đi đến trường."),
+W("打电话","dǎ diànhuà","ĐẢ ĐIỆN THOẠI","gọi điện thoại","đt","gt","Muốn nói gọi cho ai thì dùng 给 + người + 打电话, ví dụ 给妈妈打电话. Người Việt hay nói sai thành 打电话给妈妈.","请给我打电话。","Qǐng gěi wǒ dǎ diànhuà.","Hãy gọi điện cho tôi nhé."),
+W("打开","dǎ kāi","ĐẢ KHAI","mở ra; bật lên","đt","dt","Dùng cho cửa, sách, hộp, đồ điện: 打开门, 打开书, 打开电视. Ngược nghĩa là 关上 (đóng lại, tắt đi).","请打开门。","Qǐng dǎ kāi mén.","Làm ơn mở cửa ra."),
+W("打球","dǎ qiú","ĐẢ CẦU","chơi bóng; đánh bóng","đt","dt","Từ li hợp, chèn được vào giữa: 打篮球, 打两个小时球. Chỉ dùng cho môn đánh bằng tay; đá bóng phải nói 踢足球.","他们在打球。","Tāmen zài dǎ qiú.","Họ đang chơi bóng."),
+W("大","dà","ĐẠI","to; lớn; nhiều tuổi","tt","tt","Trước danh từ: 大房子; trước tính từ khác cần 很: 很大. Hỏi tuổi người lớn dùng 你多大？và so tuổi nói 大三岁 (lớn hơn ba tuổi).","这个苹果很大。","Zhège píngguǒ hěn dà.","Quả táo này rất to."),
+W("大学","dàxué","ĐẠI HỌC","trường đại học","dt","hc","Nói học đại học là 上大学 hoặc 在大学读书, không nói 学大学. Bậc dưới là 中学 (trung học), 小学 (tiểu học).","我在大学学汉语。","Wǒ zài dàxué xué Hànyǔ.","Tôi học tiếng Trung ở trường đại học."),
+W("大学生","dàxuéshēng","ĐẠI HỌC SINH","sinh viên đại học","dt","ng","Ghép 大学 + 生 (người học). Đừng dịch máy móc thành 'học sinh đại học' khi nói tiếng Việt; tương tự có 中学生, 小学生.","他是大学生吗？","Tā shì dàxuéshēng ma?","Cậu ấy là sinh viên đại học à?"),
+W("到","dào","ĐÁO","đến; tới","đt","dd","Làm động từ: 到 + nơi chốn (到学校). Làm bổ ngữ kết quả rất hay gặp: 看到, 听到, 买到, chỉ việc đã đạt được kết quả.","我到家了。","Wǒ dào jiā le.","Tôi về đến nhà rồi."),
+W("得到","dé dào","ĐẮC ĐÁO","đạt được; nhận được","đt","dt","Thường đi với vật trừu tượng: 得到帮助, 得到工作. Nhận vật cụ thể qua tay người khác thì dùng 收到.","我得到一个好工作。","Wǒ dé dào yí ge hǎo gōngzuò.","Tôi có được một công việc tốt."),
+W("地","de","ĐỊA","trợ từ đứng trước động từ","trợ từ","np","Kết cấu tính từ + 地 + động từ để tạo trạng ngữ: 高兴地说, 慢慢地走. Khác 的 (bổ nghĩa cho danh từ) và 得 (bổ ngữ đứng sau động từ).","他高兴地笑了。","Tā gāoxìng de xiào le.","Anh ấy vui vẻ cười lên."),
+W("的","de","ĐÍCH","của; trợ từ định ngữ","trợ từ","np","Đặt giữa định ngữ và danh từ: 我的书, 好看的衣服. Với người thân và nơi ở thường lược bỏ: 我妈妈, 我家.","这是我的书。","Zhè shì wǒ de shū.","Đây là sách của tôi."),
+W("等","děng","ĐẲNG","đợi; chờ","đt","dt","Theo sau là người hoặc thời lượng: 等我, 等十分钟. Nói lịch sự thì dùng 等一下 hoặc lặp lại 等一等 cho nhẹ giọng.","请等一下。","Qǐng děng yíxià.","Xin đợi một chút."),
+W("地","dì","ĐỊA","đất; mặt đất","dt","dd","Đọc dì khi mang nghĩa đất đai, khác hẳn trợ từ 地 (de). Hay ghép: 地上, 地图, 地方, 地点.","东西在地上。","Dōngxi zài dì shang.","Đồ đạc ở dưới đất."),
+W("地点","dìdiǎn","ĐỊA ĐIỂM","địa điểm; nơi diễn ra","dt","dd","Mang sắc thái trang trọng, dùng khi ghi thông tin cuộc hẹn hay sự kiện: 见面地点, 考试地点. Khẩu ngữ thường nói 地方.","见面地点在学校。","Jiànmiàn dìdiǎn zài xuéxiào.","Địa điểm gặp mặt ở trường học."),
+W("地方","dìfang","ĐỊA PHƯƠNG","nơi; chỗ","dt","dd","Chữ 方 đọc khinh thanh fang. Hỏi ở đâu có thể dùng 什么地方 thay cho 哪儿; cũng chỉ chỗ trống: 没有地方了.","这个地方很大。","Zhège dìfang hěn dà.","Chỗ này rất rộng."),
+W("地上","dìshang","ĐỊA THƯỢNG","trên mặt đất; dưới sàn","dt","dd","Chữ 上 đọc khinh thanh. Thường dùng kết cấu 在地上 + động từ: 在地上坐, 在地上写.","猫在地上睡觉。","Māo zài dì shang shuìjiào.","Con mèo nằm ngủ dưới sàn."),
+W("地图","dìtú","ĐỊA ĐỒ","bản đồ","dt","dv","Lượng từ dùng 张: 一张地图. Đi với động từ 看: 看地图 (xem bản đồ), không nói 读地图.","这是中国地图。","Zhè shì Zhōngguó dìtú.","Đây là bản đồ Trung Quốc."),
+W("弟弟","dìdi","ĐỆ ĐỆ","em trai","dt","ng","Chữ thứ hai đọc khinh thanh. Chỉ dùng cho em trai; em gái là 妹妹, anh trai là 哥哥.","我弟弟今年八岁。","Wǒ dìdi jīnnián bā suì.","Em trai tôi năm nay tám tuổi."),
+W("第","dì","ĐỆ","thứ (số thứ tự)","tt","so","Tiền tố tạo số thứ tự, luôn đứng trước số: 第一, 第二十. Trước danh từ vẫn cần lượng từ: 第一个人, 第三本书.","他是第一个来的。","Tā shì dì yī ge lái de.","Anh ấy là người đến đầu tiên."),
+W("点","diǎn","ĐIỂM","giờ; điểm; chút","dt","tg","Chỉ giờ chẵn: 两点, 几点？Kết hợp 一点儿 + danh từ nghĩa là một chút. Phút thì dùng 分, không dùng 点.","现在几点？","Xiànzài jǐ diǎn?","Bây giờ mấy giờ rồi?"),
+W("电","diàn","ĐIỆN","điện; pin","dt","dv","Ít khi đứng một mình, chủ yếu ghép: 电话, 电脑, 电视, 电影. Khẩu ngữ 没电了 nghĩa là hết pin hoặc mất điện.","我的手机没电了。","Wǒ de shǒujī méi diàn le.","Điện thoại của tôi hết pin rồi."),
+W("电话","diànhuà","ĐIỆN THOẠI","điện thoại; cuộc gọi","dt","dv","Chỉ cuộc gọi hoặc máy điện thoại bàn; điện thoại di động là 手机. Động từ đi kèm: 打电话 (gọi), 接电话 (nghe máy).","他在打电话。","Tā zài dǎ diànhuà.","Anh ấy đang gọi điện thoại."),
+W("电脑","diànnǎo","ĐIỆN NÃO","máy vi tính","dt","dv","Ghép từ 电 (điện) + 脑 (não). Đi với 用: 用电脑工作; lượng từ chuẩn là 台, ở trình độ HSK 1 tạm dùng 个.","我用电脑工作。","Wǒ yòng diànnǎo gōngzuò.","Tôi dùng máy tính để làm việc."),
+W("电视","diànshì","ĐIỆN THỊ","tivi; truyền hình","dt","dv","Xem tivi luôn nói 看电视, không nói 听电视 hay 读电视. Chỉ nội dung phát sóng nhiều hơn là chỉ cái máy.","我妈妈在看电视。","Wǒ māma zài kàn diànshì.","Mẹ tôi đang xem tivi."),
+W("电视机","diànshìjī","ĐIỆN THỊ CƠ","cái tivi (máy)","dt","dv","Chữ 机 chỉ cái máy, nên 电视机 là vật thể cụ thể. Xem chương trình vẫn nói 看电视, không nói 看电视机.","这个电视机很大。","Zhège diànshìjī hěn dà.","Cái tivi này rất to."),
+W("电影","diànyǐng","ĐIỆN ẢNH","phim; bộ phim","dt","dv","Đi với 看: 看电影. Lượng từ dùng 个 hoặc 部; rạp chiếu là 电影院.","我们去看电影吧。","Wǒmen qù kàn diànyǐng ba.","Chúng ta đi xem phim đi."),
+W("电影院","diànyǐngyuàn","ĐIỆN ẢNH VIỆN","rạp chiếu phim","dt","dd","Chữ 院 chỉ nơi chốn, giống 医院 (bệnh viện). Nói địa điểm thì dùng 在电影院看电影.","电影院在那儿。","Diànyǐngyuàn zài nàr.","Rạp chiếu phim ở đằng kia."),
+W("东","dōng","ĐÔNG","phía đông; hướng đông","dt","dd","Hiếm khi đứng một mình, thường thành 东边 hoặc đi sau 往/向: 往东走 (đi về hướng đông).","从这儿往东走。","Cóng zhèr wǎng dōng zǒu.","Từ chỗ này đi về hướng đông."),
+W("东边","dōngbian","ĐÔNG BIÊN","phía đông; bên đông","dt","dd","Từ chỉ phương vị, chữ 边 đọc khinh thanh. Kết cấu quen dùng: A 在 B 东边, ví dụ 学校在我家东边.","学校在东边。","Xuéxiào zài dōngbian.","Trường học ở phía đông."),
+W("东西","dōngxi","ĐÔNG TÂY","đồ vật; đồ đạc","dt","dv","Khi đọc dōngxi (khinh thanh) nghĩa là đồ vật, còn dōngxī mới là đông và tây. Cụm hay gặp: 买东西, 吃东西.","我去买东西。","Wǒ qù mǎi dōngxi.","Tôi đi mua đồ."),
+W("动","dòng","ĐỘNG","động đậy; cử động; đụng vào","đt","dt","Câu cấm đoán rất hay dùng: 别动！Nghĩa mở rộng là đụng chạm đồ của người khác: 别动我的手机.","别动我的东西。","Bié dòng wǒ de dōngxi.","Đừng đụng vào đồ của tôi."),
+W("动作","dòngzuò","ĐỘNG TÁC","động tác; hành động","dt","dt","Là danh từ, đi với động từ 做: 做动作. Hay được tính từ bổ nghĩa: 动作很快 (động tác rất nhanh).","他的动作很快。","Tā de dòngzuò hěn kuài.","Động tác của anh ấy rất nhanh."),
+W("都","dōu","ĐÔ","đều; tất cả","pt","np","Luôn đứng sau chủ ngữ và trước động từ: 我们都去. Chú ý 都不 nghĩa là đều không, còn 不都 nghĩa là không phải tất cả đều.","我们都是学生。","Wǒmen dōu shì xuésheng.","Chúng tôi đều là học sinh."),
+W("读","dú","ĐỘC","đọc (thành tiếng); học","đt","hc","Nhấn mạnh đọc phát ra tiếng: 读课文, 读一遍. Đọc thầm hay xem sách báo thì dùng 看书 tự nhiên hơn.","请读一下这个字。","Qǐng dú yíxià zhège zì.","Hãy đọc chữ này một lượt."),
+W("读书","dú shū","ĐỘC THƯ","đọc sách; đi học","đt","hc","Từ li hợp, tách được: 读了两个小时书. Ngoài nghĩa đọc sách còn nghĩa theo học: 在大学读书.","他在大学读书。","Tā zài dàxué dú shū.","Anh ấy học ở trường đại học."),
+W("对","duì","ĐỐI","đúng; với; đối với","tt","tt","Làm tính từ nghĩa là đúng: 你说得对, hỏi lại 对不对？Làm giới từ chỉ đối tượng: 他对我很好.","你说得对。","Nǐ shuō de duì.","Bạn nói đúng rồi."),
+W("对不起","duìbuqǐ","ĐỐI BẤT KHỞI","xin lỗi","cụm từ","gt","Dùng khi mình có lỗi thật sự; người nghe thường đáp 没关系. Nếu chỉ làm phiền nhẹ hoặc hỏi đường thì nói 不好意思 hợp hơn.","对不起，我来晚了。","Duìbuqǐ, wǒ lái wǎn le.","Xin lỗi, tôi đến muộn rồi."),
+W("多","duō","ĐA","nhiều; bao nhiêu","tt","tt","Đứng trước danh từ phải có 很: 很多人, không nói 多人. Đứng trước tính từ để hỏi mức độ: 多大, 多长.","这里有很多人。","Zhèlǐ yǒu hěn duō rén.","Ở đây có rất nhiều người."),
+W("多少","duōshao","ĐA THIỂU","bao nhiêu","đại từ","so","Hỏi số lượng không giới hạn, sau nó có thể bỏ lượng từ: 多少人. Còn 几 chỉ hỏi số nhỏ dưới mười và bắt buộc có lượng từ: 几个人.","这个多少钱？","Zhège duōshao qián?","Cái này bao nhiêu tiền?"),
+W("饿","è","NGẠ","đói","tt","an","Là tính từ nên phải nói 我很饿, không nói 我是饿. Thêm 了 để chỉ trạng thái mới xuất hiện: 我饿了.","我饿了，想吃饭。","Wǒ è le, xiǎng chī fàn.","Tôi đói rồi, muốn ăn cơm."),
+W("儿子","érzi","NHI TỬ","con trai (của mình)","dt","ng","Chữ 子 đọc khinh thanh. Chỉ con trai trong quan hệ cha mẹ và con; con gái là 女儿, còn em trai là 弟弟.","他有一个儿子。","Tā yǒu yí ge érzi.","Anh ấy có một người con trai."),
+W("二","èr","NHỊ","hai; số 2","số từ","so","Dùng khi đếm, đọc số và số thứ tự: 二十, 第二. Nhưng đứng trước lượng từ phải đổi thành 两: 两个人, 两点.","我有二十块钱。","Wǒ yǒu èrshí kuài qián.","Tôi có hai mươi tệ."),
+W("饭","fàn","PHẠN","cơm; bữa ăn","dt","an","Vừa chỉ cơm vừa chỉ bữa ăn nói chung: 吃饭 là ăn cơm hoặc ăn bữa. Ghép được: 早饭, 午饭, 晚饭, 做饭.","我们一起吃饭吧。","Wǒmen yìqǐ chī fàn ba.","Chúng ta cùng ăn cơm nhé."),
+W("饭店","fàndiàn","PHẠN ĐIẾM","nhà hàng; khách sạn","dt","dd","Ở Trung Quốc 饭店 có thể là khách sạn lớn chứ không chỉ quán ăn; quán ăn nhỏ thường gọi 饭馆. Nói 在饭店吃饭.","我们在饭店吃饭。","Wǒmen zài fàndiàn chī fàn.","Chúng tôi ăn cơm ở nhà hàng."),
+W("房间","fángjiān","PHÒNG GIAN","phòng; căn phòng","dt","dd","Chỉ một phòng bên trong nhà; lượng từ dùng 个 hoặc 间: 一个房间. Phân biệt với 房子 (cả căn nhà).","我的房间很干净。","Wǒ de fángjiān hěn gānjìng.","Phòng của tôi rất sạch sẽ."),
+W("房子","fángzi","PHÒNG TỬ","nhà; căn nhà","dt","dd","Chỉ cả ngôi nhà, thường đi với 买/租/盖: 买房子 (mua nhà). Không dùng 房子 khi chỉ một phòng riêng, phải dùng 房间.","他家的房子很大。","Tā jiā de fángzi hěn dà.","Nhà của gia đình anh ấy rất to."),
+W("放","fàng","PHÓNG","đặt; để; bỏ vào; thả","đt","dt","Hay dùng kết cấu 把 + vật + 放在 + nơi chốn: 把书放在桌子上. Người Việt hay quên chữ 在 sau 放.","请把书放在桌子上。","Qǐng bǎ shū fàng zài zhuōzi shang.","Xin hãy đặt sách lên bàn."),
+W("放假","fàng jià","PHÓNG GIẢ","nghỉ (lễ, hè, phép)","đt","tg","Là từ ly hợp, chen số lượng vào giữa: 放三天假 (nghỉ ba ngày). Không nói 放假三天 theo thói quen tiếng Việt.","明天我们放假。","Míngtiān wǒmen fàng jià.","Ngày mai chúng tôi được nghỉ."),
+W("放学","fàng xué","PHÓNG HỌC","tan học; tan trường","đt","hc","Từ ly hợp, chỉ học sinh tan lớp về nhà; trái nghĩa 上学 (đi học). Người đi làm tan sở thì dùng 下班.","我们五点放学。","Wǒmen wǔ diǎn fàng xué.","Chúng tôi năm giờ tan học."),
+W("飞","fēi","PHI","bay","đt","dt","Chủ ngữ là chim, máy bay: 鸟飞 / 飞机飞. Muốn nói đi máy bay tới đâu thì dùng 飞 + địa điểm hoặc 坐飞机去.","那只鸟飞得很高。","Nà zhī niǎo fēi de hěn gāo.","Con chim đó bay rất cao."),
+W("飞机","fēijī","PHI CƠ","máy bay","dt","dd","Đi máy bay nói 坐飞机, không nói 开飞机 (lái máy bay, chỉ dành cho phi công). Lượng từ: 一架飞机.","我坐飞机去北京。","Wǒ zuò fēijī qù Běijīng.","Tôi đi máy bay đến Bắc Kinh."),
+W("非常","fēicháng","PHI THƯỜNG","rất; vô cùng","pt","tt","Đứng trước tính từ hoặc động từ tâm lý, mức độ mạnh hơn 很: 非常高兴. Không dùng với động từ hành động như 非常吃.","今天我非常高兴。","Jīntiān wǒ fēicháng gāoxìng.","Hôm nay tôi vô cùng vui."),
+W("分","fēn","PHÂN","phút; xu (tiền); chia; điểm số","dt","tg","Đọc giờ: 八点十分 (8 giờ 10). Số phút dưới 10 thường thêm 零: 两点零五分.","现在八点十分。","Xiànzài bā diǎn shí fēn.","Bây giờ là tám giờ mười phút."),
+W("风","fēng","PHONG","gió","dt","tt","Nói trời có gió dùng 刮风 (nổi gió), không nói 有风大. Kết hợp thường gặp: 风很大 (gió to).","今天风很大。","Jīntiān fēng hěn dà.","Hôm nay gió rất to."),
+W("干","gān","CAN","khô; cạn","tt","tt","Đọc gān khi mang nghĩa khô, trái nghĩa 湿 (ướt): 衣服干了 (áo khô rồi). Đừng lẫn với 干 đọc gàn nghĩa là làm.","我的衣服干了。","Wǒ de yīfu gān le.","Quần áo của tôi khô rồi."),
+W("干净","gānjìng","CAN TỊNH","sạch; sạch sẽ","tt","tt","Trái nghĩa 脏 (bẩn); hay đi với 很/非常: 很干净. Làm sạch xong nói 打扫干净 (quét dọn sạch sẽ).","这个房间很干净。","Zhège fángjiān hěn gānjìng.","Căn phòng này rất sạch sẽ."),
+W("干","gàn","CAN","làm; làm việc","đt","dt","Đọc gàn nghĩa là làm, khẩu ngữ hơn 做: 干活儿 (làm việc). Hỏi 你干什么？ có sắc thái suồng sã hơn 你做什么？","你在干活儿吗？","Nǐ zài gàn huór ma?","Bạn đang làm việc à?"),
+W("干什么","gàn shénme","CAN THẬM MA","làm gì","cụm từ","gt","Hỏi hành động đang hoặc sắp làm: 你干什么？ Thêm 呢 thành 你干什么呢？ nghe tự nhiên hơn khi hỏi việc đang diễn ra.","你在干什么呢？","Nǐ zài gàn shénme ne?","Bạn đang làm gì thế?"),
+W("高","gāo","CAO","cao","tt","tt","Tả chiều cao người hoặc vật, trái nghĩa 矮 (thấp): 他很高. Giá đắt phải dùng 贵, không dùng 高 như tiếng Việt nói giá cao.","我哥哥很高。","Wǒ gēge hěn gāo.","Anh trai tôi rất cao."),
+W("高兴","gāoxìng","CAO HƯNG","vui; vui mừng","tt","tt","Chỉ cảm xúc nhất thời, thường đứng sau 很/非常: 我很高兴. Câu xã giao quen thuộc: 认识你很高兴.","认识你我很高兴。","Rènshi nǐ wǒ hěn gāoxìng.","Rất vui được quen biết bạn."),
+W("告诉","gàosu","CÁO TỐ","nói cho biết; bảo","đt","gt","Bắt buộc có tân ngữ chỉ người rồi mới tới nội dung: 告诉我你的名字. Người Việt hay quên tân ngữ người, nói sai thành 告诉你的名字.","请告诉我你的名字。","Qǐng gàosu wǒ nǐ de míngzi.","Xin hãy cho tôi biết tên bạn."),
+W("哥哥","gēge","CA CA","anh trai","dt","ng","Chỉ anh ruột hoặc anh họ lớn tuổi hơn; em trai là 弟弟. Gọi thân mật người nam hơn tuổi cũng dùng 哥.","我有一个哥哥。","Wǒ yǒu yí ge gēge.","Tôi có một người anh trai."),
+W("歌","gē","CA","bài hát","dt","dv","Hát một bài nói 唱歌 hoặc 唱一首歌; lượng từ là 首, không dùng 个. Nghe nhạc là 听歌.","我很喜欢这首歌。","Wǒ hěn xǐhuan zhè shǒu gē.","Tôi rất thích bài hát này."),
+W("个","gè","CÁ","cái; chiếc (lượng từ chung)","lt","so","Lượng từ thông dụng nhất, dùng cho người và nhiều vật: 一个人, 三个苹果. Nhớ đọc nhẹ thanh khi đứng sau số từ.","我要三个苹果。","Wǒ yào sān ge píngguǒ.","Tôi muốn ba quả táo."),
+W("给","gěi","CẤP","cho; đưa; cho (ai đó làm gì)","đt","dt","Mang hai tân ngữ: 给 + người + vật (给我一本书). Làm giới từ đứng trước động từ: 给妈妈打电话 (gọi điện cho mẹ).","请给我一杯水。","Qǐng gěi wǒ yì bēi shuǐ.","Xin cho tôi một cốc nước."),
+W("跟","gēn","CÂN","với; cùng; theo","gt","np","Kết cấu 跟 + người + động từ: 跟朋友一起去. Nhớ đặt 跟 trước động từ, không đặt sau như tiếng Việt nói đi với bạn.","我跟朋友一起去。","Wǒ gēn péngyou yìqǐ qù.","Tôi đi cùng với bạn."),
+W("工人","gōngrén","CÔNG NHÂN","công nhân","dt","ng","Chỉ người lao động chân tay trong nhà máy, công trường; lượng từ 个 hoặc 位. Nhân viên văn phòng gọi là 职员.","我爸爸是工人。","Wǒ bàba shì gōngrén.","Bố tôi là công nhân."),
+W("工作","gōngzuò","CÔNG TÁC","công việc; làm việc","dt","dt","Vừa là danh từ (找工作 tìm việc) vừa là động từ (在公司工作). Là động từ thì không mang tân ngữ trực tiếp, phải dùng 在 + nơi chốn.","他在商店工作。","Tā zài shāngdiàn gōngzuò.","Anh ấy làm việc ở cửa hàng."),
+W("关","guān","QUAN","đóng; tắt","đt","dt","Đóng cửa 关门, tắt điện 关灯, tắt máy 关机; trái nghĩa 开. Người Việt hay dùng nhầm 关 cho tắt tiếng, nên nói 关上声音 hoặc 静音.","请关门，谢谢。","Qǐng guān mén, xièxie.","Làm ơn đóng cửa, cảm ơn."),
+W("关上","guānshang","QUAN THƯỢNG","đóng lại; tắt đi","đt","dt","上 là bổ ngữ kết quả nhấn mạnh đã đóng kín: 把窗户关上. Khi có 把 thì 关上 đứng cuối câu.","请把窗户关上。","Qǐng bǎ chuānghu guānshang.","Xin hãy đóng cửa sổ lại."),
+W("贵","guì","QUÝ","đắt; quý (kính ngữ)","tt","tt","Nói giá đắt: 太贵了; trái nghĩa 便宜 (rẻ). Trong kính ngữ hỏi họ dùng 您贵姓？ chứ không phải hỏi về giá.","这个太贵了。","Zhège tài guì le.","Cái này đắt quá."),
+W("国","guó","QUỐC","nước; quốc gia","dt","dd","Ít dùng một mình, thường ghép: 中国, 美国, 国家, 回国 (về nước). Hỏi quốc tịch nói 你是哪国人？","你是哪国人？","Nǐ shì nǎ guó rén?","Bạn là người nước nào?"),
+W("国家","guójiā","QUỐC GIA","quốc gia; đất nước","dt","dd","Danh từ hai âm tiết dùng độc lập được, lượng từ 个: 一个国家. Khác 国 ở chỗ 国家 không ghép sau tên nước.","中国是一个大国家。","Zhōngguó shì yí ge dà guójiā.","Trung Quốc là một quốc gia lớn."),
+W("国外","guó wài","QUỐC NGOẠI","nước ngoài; hải ngoại","dt","dd","Là từ chỉ nơi chốn, dùng sau 在/去/到: 在国外工作. Trái nghĩa 国内; khác 外国 vốn hay đứng trước danh từ như 外国人.","他在国外学习。","Tā zài guó wài xuéxí.","Anh ấy học tập ở nước ngoài."),
+W("过","guò","QUÁ","qua; đi qua; trải qua; (trợ từ chỉ đã từng)","đt","np","Làm trợ từ động thái đặt sau động từ chỉ kinh nghiệm: 我去过中国. Phủ định dùng 没 và vẫn giữ 过: 没去过.","我去过中国。","Wǒ qù guo Zhōngguó.","Tôi từng đi Trung Quốc rồi."),
+W("还","hái","HOÀN","còn; vẫn; thêm nữa","pt","np","Đọc hái khi làm phó từ, đứng trước động từ hoặc tính từ: 他还在睡觉. Muốn gọi thêm món nói 还要一个.","他还在睡觉。","Tā hái zài shuìjiào.","Anh ấy vẫn còn đang ngủ."),
+W("还是","háishi","HOÀN THỊ","hay là; hoặc là (trong câu hỏi)","liên từ","np","Dùng cho câu hỏi lựa chọn, không thêm 吗: 你喝茶还是喝水？ Câu trần thuật chọn lựa phải dùng 或者.","你喝茶还是喝水？","Nǐ hē chá háishi hē shuǐ?","Bạn uống trà hay uống nước?"),
+W("还有","hái yǒu","HOÀN HỮU","còn có; ngoài ra còn","cụm từ","np","Dùng để bổ sung thêm ý hoặc thêm vật: 我有书，还有笔. Đứng đầu vế sau, không đặt cuối câu.","我有书，还有笔。","Wǒ yǒu shū, hái yǒu bǐ.","Tôi có sách, còn có cả bút."),
+W("孩子","háizi","HÀI TỬ","đứa trẻ; con cái","dt","ng","Vừa chỉ trẻ em vừa chỉ con của mình: 我有两个孩子. Lượng từ 个; số nhiều thêm 们 chỉ khi không có số từ.","她有两个孩子。","Tā yǒu liǎng ge háizi.","Cô ấy có hai đứa con."),
+W("汉语","Hànyǔ","HÁN NGỮ","tiếng Hán; tiếng Trung","dt","hc","Nói tiếng Trung dùng 说汉语, học thì 学汉语. Người Trung Quốc trong nước hay nói 中文, nghĩa gần tương đương.","我在学习汉语。","Wǒ zài xuéxí Hànyǔ.","Tôi đang học tiếng Trung."),
+W("汉字","Hànzì","HÁN TỰ","chữ Hán","dt","hc","Lượng từ dùng 个: 一个汉字; viết chữ nói 写汉字. Khác 汉语 vốn chỉ ngôn ngữ nói chung.","这个汉字很难写。","Zhège Hànzì hěn nán xiě.","Chữ Hán này rất khó viết."),
+W("好","hǎo","HẢO","tốt; khỏe; được rồi","tt","tt","Trước tính từ thường phải có 很 làm đệm: 我很好. Đứng một mình 好 mang nghĩa đồng ý, tương đương được thôi.","我很好，谢谢你。","Wǒ hěn hǎo, xièxie nǐ.","Tôi rất khỏe, cảm ơn bạn."),
+W("好吃","hǎochī","HẢO NGẬT","ngon (đồ ăn)","tt","an","Chỉ dùng cho thức ăn; đồ uống ngon phải nói 好喝. Người Việt hay dùng 好吃 cho nước uống là sai.","这个菜很好吃。","Zhège cài hěn hǎochī.","Món này rất ngon."),
+W("好看","hǎokàn","HẢO KHÁN","đẹp; đẹp mắt; hay (phim, sách)","tt","tt","Dùng cho ngoại hình, đồ vật và cả phim sách: 这本书很好看. Khen người đẹp còn có 漂亮.","你的衣服很好看。","Nǐ de yīfu hěn hǎokàn.","Quần áo của bạn rất đẹp."),
+W("好听","hǎotīng","HẢO THÍNH","hay; dễ nghe (âm thanh)","tt","tt","Dùng cho bài hát, giọng nói, tên gọi: 这首歌很好听. Không dùng cho phim hay sách, phải dùng 好看.","这首歌很好听。","Zhè shǒu gē hěn hǎotīng.","Bài hát này rất hay."),
+W("好玩儿","hǎowánr","HẢO NGOẠN NHI","thú vị; vui; hay ho","tt","tt","Tả nơi chốn, trò chơi, hoạt động vui: 北京很好玩儿. Nhớ đọc uốn lưỡi phần 儿, đây là khẩu ngữ phương Bắc.","这个地方很好玩儿。","Zhège dìfang hěn hǎowánr.","Nơi này rất thú vị."),
+W("号","hào","HIỆU","ngày (trong tháng); số","dt","tg","Nói ngày trong khẩu ngữ: 五月八号; văn viết dùng 日. Còn chỉ số hiệu: 几号房间.","今天是五月八号。","Jīntiān shì wǔ yuè bā hào.","Hôm nay là ngày tám tháng năm."),
+W("喝","hē","HÁT","uống","đt","an","Đi với đồ uống: 喝水, 喝茶, 喝咖啡. Uống thuốc trong tiếng Trung lại nói 吃药, không nói 喝药.","我想喝一杯茶。","Wǒ xiǎng hē yì bēi chá.","Tôi muốn uống một tách trà."),
+W("和","hé","HÒA","và; với","liên từ","np","Nối hai danh từ ngang hàng: 我和你, 苹果和茶. Không dùng 和 để nối hai mệnh đề hay hai động từ như tiếng Việt.","我和我的朋友去学校。","Wǒ hé wǒ de péngyou qù xuéxiào.","Tôi và bạn tôi đi đến trường."),
+W("很","hěn","NGẬN","rất","pt","np","Đứng trước tính từ làm vị ngữ, nhiều khi chỉ là đệm chứ không nhấn mạnh: 我很忙. Bỏ 很 sẽ thành ý so sánh.","今天我很忙。","Jīntiān wǒ hěn máng.","Hôm nay tôi rất bận."),
+W("后","hòu","HẬU","sau; phía sau","dt","tg","Đặt sau danh từ chỉ thời gian hoặc nơi chốn: 三天后, 饭后. Chỉ vị trí phía sau thường nói đủ là 后边.","三天后我回家。","Sān tiān hòu wǒ huí jiā.","Ba ngày sau tôi về nhà."),
+W("后边","hòubian","HẬU BIÊN","phía sau; đằng sau","dt","dd","Từ chỉ phương vị, đặt sau danh từ: 学校后边. Dùng với 在: 在我后边; trái nghĩa 前边.","我家在学校后边。","Wǒ jiā zài xuéxiào hòubian.","Nhà tôi ở phía sau trường học."),
+W("后天","hòutiān","HẬU THIÊN","ngày kia; ngày mốt","dt","tg","Nằm trong dãy 昨天 - 今天 - 明天 - 后天. Là từ chỉ thời gian nên đứng trước động từ, không cần 在.","后天我们去看电影。","Hòutiān wǒmen qù kàn diànyǐng.","Ngày kia chúng tôi đi xem phim."),
+W("花","huā","HOA","hoa; bông hoa","dt","dv","Lượng từ 朵 hoặc 束: 一朵花, 一束花. Chữ này còn đọc huā nghĩa tiêu tiền: 花钱.","这些花很好看。","Zhèxiē huā hěn hǎokàn.","Những bông hoa này rất đẹp."),
+W("话","huà","THOẠI","lời nói; câu chuyện","dt","gt","Thường đi với 说 (说话 = nói chuyện) hoặc lượng từ 句: 一句话. Là danh từ, không tự làm động từ nên không nói 我话 mà phải nói 我说话.","他的话我听不懂。","Tā de huà wǒ tīng bu dǒng.","Lời anh ấy nói tôi nghe không hiểu."),
+W("坏","huài","HOẠI","hỏng; xấu; hư","tt","tt","Làm bổ ngữ kết quả rất phổ biến: 手机坏了 (điện thoại hỏng rồi). Chỉ tính cách xấu thì nói 坏人 (người xấu), trái nghĩa với 好.","我的手机坏了。","Wǒ de shǒujī huài le.","Điện thoại của tôi hỏng rồi."),
+W("还","huán","HOÀN","trả lại; hoàn lại","đt","dt","Đọc là huán khi nghĩa là trả đồ: 还书, 还钱. Cùng chữ nhưng đọc hái thì nghĩa là còn, vẫn — người Việt hay đọc nhầm hai âm này.","我明天还你钱。","Wǒ míngtiān huán nǐ qián.","Ngày mai tôi trả tiền cho bạn."),
+W("回","huí","HỒI","về; quay lại; trở về","đt","dt","Đi thẳng với nơi chốn: 回家, 回学校, 回中国. Không cần thêm 到 khi tân ngữ là nơi quen thuộc như nhà mình.","我要回学校。","Wǒ yào huí xuéxiào.","Tôi phải về trường."),
+W("回答","huídá","HỒI ĐÁP","trả lời; đáp lại","đt","hc","Dùng cho việc trả lời câu hỏi, không dùng cho trả lời điện thoại (phải nói 接电话). Kết cấu hay gặp: 回答问题.","请回答我的问题。","Qǐng huídá wǒ de wèntí.","Xin hãy trả lời câu hỏi của tôi."),
+W("回到","huídào","HỒI ĐÁO","quay về đến; trở về (nơi nào)","đt","dd","到 là bổ ngữ kết quả, bắt buộc phải có nơi chốn theo sau: 回到家, 回到学校. Không nói cụt lủn 我回到了.","他回到了家里。","Tā huídào le jiā lǐ.","Anh ấy đã về đến nhà."),
+W("回家","huí jiā","HỒI GIA","về nhà","cụm từ","dd","Là cụm động-tân, có thể tách: 回一趟家. Muốn nói đang trên đường về thì thêm 在: 我在回家的路上.","我们一起回家吧。","Wǒmen yìqǐ huí jiā ba.","Chúng ta cùng về nhà nhé."),
+W("回来","huí lái","HỒI LAI","trở về (hướng về phía người nói)","đt","dd","Dùng khi người nói đang ở nơi đích đến. Tân ngữ nơi chốn chèn vào giữa: 回家来. Phân biệt với 回去 (đi về nơi khác).","妈妈回来了。","Māma huí lái le.","Mẹ về rồi."),
+W("回去","huí qù","HỒI KHỨ","về (rời khỏi chỗ người nói)","đt","dd","Dùng khi đích đến không phải chỗ người nói đang đứng. Ví dụ đang ở công ty nói 我要回去了 nghĩa là tôi về nhà đây.","天晚了，我回去了。","Tiān wǎn le, wǒ huí qù le.","Trời tối rồi, tôi về đây."),
+W("会","huì","HỘI","biết (do học); sẽ; có thể","đt","np","Chỉ kỹ năng học được: 我会说汉语. Khác 能 (đủ điều kiện, sức lực). Còn dùng chỉ khả năng xảy ra: 明天会下雨.","我会说一点儿汉语。","Wǒ huì shuō yìdiǎnr Hànyǔ.","Tôi biết nói một chút tiếng Trung."),
+W("火车","huǒchē","HỎA XA","tàu hỏa; xe lửa","dt","dd","Đi tàu dùng 坐火车, không dùng 开火车 (nghĩa là lái tàu). Ga tàu là 火车站.","我坐火车去北京。","Wǒ zuò huǒchē qù Běijīng.","Tôi đi tàu hỏa đến Bắc Kinh."),
+W("机场","jīchǎng","CƠ TRƯỜNG","sân bay","dt","dd","Ra sân bay nói 去机场; đón người nói 去机场接人. Đây là địa điểm nên hay đi với 在, 去, 到.","我去机场接朋友。","Wǒ qù jīchǎng jiē péngyou.","Tôi ra sân bay đón bạn."),
+W("机票","jīpiào","CƠ PHIẾU","vé máy bay","dt","dd","Lượng từ là 张: 一张机票. Mua vé nói 买机票, đặt vé nói 订机票.","我买了两张机票。","Wǒ mǎi le liǎng zhāng jīpiào.","Tôi đã mua hai vé máy bay."),
+W("鸡蛋","jīdàn","KÊ ĐẢN","trứng gà","dt","an","Lượng từ là 个: 两个鸡蛋. Món trứng xào cà chua rất phổ biến: 西红柿炒鸡蛋.","我早上吃了一个鸡蛋。","Wǒ zǎoshang chī le yí ge jīdàn.","Sáng nay tôi ăn một quả trứng gà."),
+W("几","jǐ","KỶ","mấy; bao nhiêu (số nhỏ)","đại từ","so","Hỏi số lượng dưới 10 và bắt buộc có lượng từ: 几个人, 几点. Hỏi số lớn thì dùng 多少 và không cần lượng từ.","你家有几个人？","Nǐ jiā yǒu jǐ ge rén?","Nhà bạn có mấy người?"),
+W("记","jì","KÝ","nhớ; ghi lại","đt","hc","Ghi chép nói 记笔记; ghi nhớ trong đầu nói 记生词. Thường thêm bổ ngữ 住 hoặc 得 để rõ kết quả.","我记不住这个词。","Wǒ jì bu zhù zhè ge cí.","Tôi không nhớ nổi từ này."),
+W("记得","jìde","KÝ ĐẮC","nhớ; còn nhớ","đt","hc","Chỉ trạng thái vẫn còn nhớ, phủ định là 不记得. Cũng dùng nhắc nhở: 记得给我打电话 (nhớ gọi cho tôi nhé).","你还记得我吗？","Nǐ hái jìde wǒ ma?","Bạn còn nhớ tôi không?"),
+W("记住","jìzhù","KÝ TRỤ","nhớ kỹ; ghi nhớ được","đt","hc","住 là bổ ngữ kết quả nhấn mạnh nhớ chắc. Dạng khả năng: 记得住 (nhớ được) / 记不住 (không nhớ nổi).","请记住我的名字。","Qǐng jìzhù wǒ de míngzi.","Xin hãy nhớ kỹ tên của tôi."),
+W("家","jiā","GIA","nhà; gia đình; lượng từ cho cửa hàng","dt","ng","Là nơi ở và gia đình, khác 房子 (căn nhà vật lý). Còn làm lượng từ: 一家商店, 一家公司.","我家有五口人。","Wǒ jiā yǒu wǔ kǒu rén.","Nhà tôi có năm người."),
+W("家里","jiā li","GIA LÝ","trong nhà; ở nhà","dt","ng","里 làm từ chỉ vị trí, thường đứng sau 在: 在家里. Khi nói 在家 thì bỏ 里 cũng được, nghĩa không đổi.","我在家里学习。","Wǒ zài jiā li xuéxí.","Tôi học ở nhà."),
+W("家人","jiārén","GIA NHÂN","người nhà; người thân trong gia đình","dt","ng","Chỉ chung các thành viên gia đình, là danh từ tập hợp nên hay dùng 我的家人. Khác 家庭 (gia đình như một đơn vị).","我很爱我的家人。","Wǒ hěn ài wǒ de jiārén.","Tôi rất yêu người thân của mình."),
+W("间","jiān","GIAN","phòng (lượng từ); khoảng giữa","lt","so","Làm lượng từ cho phòng: 一间房子, 两间教室. Ghép thành 时间 (thời gian), 中间 (ở giữa).","这是一间教室。","Zhè shì yì jiān jiàoshì.","Đây là một phòng học."),
+W("见","jiàn","KIẾN","gặp; nhìn thấy","đt","gt","Hay làm bổ ngữ kết quả: 看见, 听见. Dùng trong lời chào tạm biệt: 明天见, 一会儿见.","我想见你。","Wǒ xiǎng jiàn nǐ.","Tôi muốn gặp bạn."),
+W("见面","jiàn miàn","KIẾN DIỆN","gặp mặt; gặp nhau","đt","gt","Là động-tân nên không mang tân ngữ trực tiếp: sai 见面他, đúng là 跟他见面 hoặc 和他见面.","我们明天见面吧。","Wǒmen míngtiān jiàn miàn ba.","Ngày mai chúng ta gặp mặt nhé."),
+W("教","jiāo","GIÁO","dạy; dạy học","đt","hc","Mang hai tân ngữ: 教我汉语 (dạy tôi tiếng Trung). Đọc jiào trong 教室, 教学楼 — người Việt hay đọc nhầm thanh điệu.","老师教我们汉语。","Lǎoshī jiāo wǒmen Hànyǔ.","Cô giáo dạy chúng tôi tiếng Trung."),
+W("叫","jiào","KHIẾU","gọi; tên là; bảo (ai làm gì)","đt","gt","Giới thiệu tên: 我叫小明. Còn dùng sai khiến: 妈妈叫我回家 (mẹ bảo tôi về nhà).","你叫什么名字？","Nǐ jiào shénme míngzi?","Bạn tên là gì?"),
+W("教学楼","jiàoxuélóu","GIÁO HỌC LÂU","tòa nhà giảng đường; nhà học","dt","hc","Chữ 教 ở đây đọc jiào. Chỉ tòa nhà có lớp học trong trường, khác 宿舍楼 (tòa ký túc xá).","教学楼在那边。","Jiàoxuélóu zài nàbiān.","Tòa nhà học ở đằng kia."),
+W("姐姐","jiějie","THƯ THƯ","chị gái","dt","ng","Chỉ chị ruột lớn hơn mình; em gái là 妹妹. Chữ thứ hai đọc nhẹ không dấu. Gọi phụ nữ trẻ lạ mặt cũng dùng 姐姐.","我姐姐是老师。","Wǒ jiějie shì lǎoshī.","Chị gái tôi là giáo viên."),
+W("介绍","jièshào","GIỚI THIỆU","giới thiệu","đt","gt","Kết cấu hay dùng: 我介绍一下 hoặc 给你介绍一下. Giới thiệu người này với người kia: 把A介绍给B.","我介绍一下我的朋友。","Wǒ jièshào yíxià wǒ de péngyou.","Tôi giới thiệu một chút về bạn tôi."),
+W("今年","jīnnián","KIM NIÊN","năm nay","dt","tg","Là danh từ thời gian nên đứng trước động từ và không cần 在: nói 我今年二十岁, không nói 在今年.","我今年二十岁。","Wǒ jīnnián èrshí suì.","Năm nay tôi hai mươi tuổi."),
+W("今天","jīntiān","KIM THIÊN","hôm nay","dt","tg","Đặt trước động từ hoặc đầu câu: 今天我很忙. Hỏi ngày dùng 今天几号, hỏi thứ dùng 今天星期几.","今天天气很好。","Jīntiān tiānqì hěn hǎo.","Hôm nay thời tiết rất đẹp."),
+W("进","jìn","TIẾN","vào; đi vào","đt","dt","Đi thẳng với nơi chốn: 进教室, 进房间. Mời vào nói 请进. Trái nghĩa là 出 (ra).","请进，别客气。","Qǐng jìn, bié kèqi.","Mời vào, đừng khách sáo."),
+W("进来","jìn lái","TIẾN LAI","đi vào (phía người nói)","đt","dd","Dùng khi người nói đang ở bên trong. Tân ngữ nơi chốn đặt giữa: 进房间来. Phân biệt với 进去.","老师进来了。","Lǎoshī jìn lái le.","Cô giáo đi vào rồi."),
+W("进去","jìn qù","TIẾN KHỨ","đi vào (rời khỏi chỗ người nói)","đt","dd","Dùng khi người nói đứng ngoài, nhìn người khác vào trong. Ví dụ đứng ngoài cửa nói 我们进去吧.","我们进去看看吧。","Wǒmen jìn qù kànkan ba.","Chúng ta vào xem thử đi."),
+W("九","jiǔ","CỬU","chín; số 9","số từ","so","Số 9 phải có lượng từ khi đếm: 九个人. Trong tiếng Trung 九 đồng âm với 久 (lâu dài) nên được coi là số may mắn.","我有九本书。","Wǒ yǒu jiǔ běn shū.","Tôi có chín quyển sách."),
+W("就","jiù","TỰU","liền; ngay; chính là","pt","np","Đứng trước động từ, chỉ việc xảy ra sớm hoặc nhanh: 我马上就来. Cũng nhấn mạnh: 他就是我老师.","我马上就来。","Wǒ mǎshàng jiù lái.","Tôi đến ngay bây giờ."),
+W("觉得","juéde","GIÁC ĐẮC","cảm thấy; thấy rằng","đt","dt","Theo sau là cả một câu, không phải danh từ: 我觉得汉语很难. Phủ định thường đặt ở vế sau: 我觉得不好.","我觉得汉语很有意思。","Wǒ juéde Hànyǔ hěn yǒu yìsi.","Tôi thấy tiếng Trung rất thú vị."),
+W("开","kāi","KHAI","mở; lái; bật; mở (cuộc họp)","đt","dt","Nghĩa rất rộng: 开门 (mở cửa), 开车 (lái xe), 开灯 (bật đèn). Trái nghĩa là 关 (đóng, tắt).","请开一下门。","Qǐng kāi yíxià mén.","Xin mở cửa một chút."),
+W("开车","kāi chē","KHAI XA","lái xe","đt","dd","Là động-tân, tách được: 开了三个小时车. Chỉ dùng cho xe mình cầm lái; ngồi xe người khác nói 坐车.","他会开车吗？","Tā huì kāi chē ma?","Anh ấy biết lái xe không?"),
+W("开会","kāi huì","KHAI HỘI","họp; mở cuộc họp","đt","gt","Là động-tân nên nói 开一个会, không nói 开会一个. Đang họp: 在开会.","我们下午开会。","Wǒmen xiàwǔ kāi huì.","Chiều nay chúng tôi họp."),
+W("开玩笑","kāi wánxiào","KHAI NGOẠN TIẾU","đùa; nói đùa","cụm từ","gt","Đùa với ai dùng 跟他开玩笑, không nói 开玩笑他. Câu thông dụng: 别开玩笑了 (đừng đùa nữa).","你别开玩笑了。","Nǐ bié kāi wánxiào le.","Bạn đừng đùa nữa."),
+W("看","kàn","KHÁN","xem; nhìn; đọc; thăm","đt","dt","Dùng cho cả 看书 (đọc sách), 看电影, 看朋友 (thăm bạn). Lặp lại thành 看看 nghĩa là xem thử một chút.","我喜欢看书。","Wǒ xǐhuan kàn shū.","Tôi thích đọc sách."),
+W("看病","kàn bìng","KHÁN BỆNH","khám bệnh; đi khám","đt","dt","Vừa chỉ bệnh nhân đi khám vừa chỉ bác sĩ khám bệnh, hiểu theo chủ ngữ. Đi khám thường nói 去医院看病.","我去医院看病。","Wǒ qù yīyuàn kàn bìng.","Tôi đến bệnh viện khám bệnh."),
+W("看到","kàndào","KHÁN ĐÁO","nhìn thấy; trông thấy","đt","dt","到 là bổ ngữ kết quả, nhấn mạnh đã thấy được. Phủ định dùng 没看到, không dùng 不看到.","我看到他了。","Wǒ kàndào tā le.","Tôi nhìn thấy anh ấy rồi."),
+W("看见","kàn jiàn","KHÁN KIẾN","nhìn thấy; trông thấy","đt","dt","Gần như đồng nghĩa 看到. Dạng khả năng: 看得见 (nhìn thấy được) / 看不见 (không nhìn thấy).","你看见我的书了吗？","Nǐ kàn jiàn wǒ de shū le ma?","Bạn có thấy quyển sách của tôi không?"),
+W("考","kǎo","KHẢO","thi; kiểm tra","đt","hc","Mang tân ngữ trực tiếp: 考汉语, 考大学 (thi vào đại học). Đạt điểm cao nói 考得很好.","明天我要考汉语。","Míngtiān wǒ yào kǎo Hànyǔ.","Ngày mai tôi thi tiếng Trung."),
+W("考试","kǎoshì","KHẢO THÍ","thi; kỳ thi; bài thi","đt","hc","Vừa là động từ vừa là danh từ. Là động-tân nên nói 考一次试; thi môn gì thì dùng 考 đơn: 考数学.","今天有汉语考试。","Jīntiān yǒu Hànyǔ kǎoshì.","Hôm nay có bài thi tiếng Trung."),
+W("渴","kě","KHÁT","khát; khát nước","tt","tt","Là tính từ nên cần 很 hoặc 了: 我很渴, 我渴了. Không nói 我是渴. Đói là 饿.","我渴了，想喝水。","Wǒ kě le, xiǎng hē shuǐ.","Tôi khát rồi, muốn uống nước."),
+W("课","kè","KHÓA","tiết học; bài học; môn học","dt","hc","Lượng từ là 节 hoặc 门: 三节课. Đi học nói 上课, tan học nói 下课, có tiết nói 有课.","今天我有四节课。","Jīntiān wǒ yǒu sì jié kè.","Hôm nay tôi có bốn tiết học."),
+W("课本","kèběn","KHÓA BẢN","sách giáo khoa; giáo trình","dt","hc","Lượng từ là 本: 一本课本. Chỉ sách dùng để dạy học trên lớp, khác 书 (sách nói chung).","这是我的汉语课本。","Zhè shì wǒ de Hànyǔ kèběn.","Đây là sách giáo khoa tiếng Trung của tôi."),
+W("课文","kèwén","KHÓA VĂN","bài khóa; bài đọc trong sách","dt","hc","Chỉ bài đọc trong sách giáo khoa, đi với 读 (đọc), 学 (học): 第一课的课文. Khác 课 là tiết học hoặc môn học.","我在读课文。","Wǒ zài dú kèwén.","Tôi đang đọc bài khóa."),
+W("口","kǒu","KHẨU","miệng; lượng từ đếm nhân khẩu","dt","ng","Vừa là danh từ chỉ miệng, vừa là lượng từ đếm số người trong gia đình: 几口人. Đếm người trong nhà dùng 口, không dùng 个.","我家有四口人。","Wǒ jiā yǒu sì kǒu rén.","Nhà tôi có bốn người."),
+W("块","kuài","KHỐI","đồng (tiền); miếng, cục","dt","so","Lượng từ tiền tệ trong khẩu ngữ, văn viết là 元: 五块钱. Cũng dùng đếm vật thành miếng: 一块面包.","这个面包五块钱。","Zhège miànbāo wǔ kuài qián.","Cái bánh mì này năm đồng."),
+W("快","kuài","KHOÁI","nhanh; sắp","tt","tt","Làm vị ngữ 车很快, làm trạng ngữ trước động từ 快走. Cấu trúc 快…了 nghĩa là sắp: 快下课了. Trái nghĩa với 慢.","你走得很快。","Nǐ zǒu de hěn kuài.","Bạn đi rất nhanh."),
+W("来","lái","LAI","đến; tới","đt","dt","Chỉ hướng di chuyển về phía người nói, ngược với 去. Có thể đứng trước động từ khác chỉ mục đích: 来看我.","你什么时候来？","Nǐ shénme shíhou lái?","Khi nào bạn đến?"),
+W("来到","láidào","LAI ĐÁO","đến; tới nơi","đt","dt","Là 来 cộng bổ ngữ kết quả 到, bắt buộc có tân ngữ chỉ nơi chốn ở sau: 来到北京. Không nói 我来到了 mà bỏ trống địa điểm.","我们来到了学校。","Wǒmen láidàole xuéxiào.","Chúng tôi đã đến trường."),
+W("老","lǎo","LÃO","già; cũ; hay xưng hô thân mật","tt","tt","Chỉ tuổi tác cao: 他老了. Còn làm tiền tố xưng hô thân mật trước họ: 老王. Đồ vật cũ phải dùng 旧, không dùng 老.","我爸爸老了。","Wǒ bàba lǎo le.","Bố tôi già rồi."),
+W("老人","lǎorén","LÃO NHÂN","người già; cụ già","dt","ng","Chỉ người cao tuổi nói chung; muốn lịch sự dùng lượng từ 位: 一位老人. Nói với người già trước mặt nên dùng 老人家.","那位老人是我爷爷。","Nà wèi lǎorén shì wǒ yéye.","Cụ già kia là ông tôi."),
+W("老师","lǎoshī","LÃO SƯ","giáo viên; thầy cô","dt","ng","Xưng hô đặt sau họ: 王老师, không nói 老师王. Chào thầy cô nói 老师好, và có thể gọi trống 老师 thay cho 你.","王老师是中国人。","Wáng lǎoshī shì Zhōngguó rén.","Thầy Vương là người Trung Quốc."),
+W("了","le","LIỄU","trợ từ chỉ hoàn thành hoặc thay đổi","trợ từ","np","Đặt sau động từ chỉ hành động đã hoàn thành: 我买了书; đặt cuối câu chỉ tình hình thay đổi: 下雨了. Câu phủ định dùng 没 thì phải bỏ 了.","我买了一本书。","Wǒ mǎile yì běn shū.","Tôi đã mua một quyển sách."),
+W("累","lèi","LỤY","mệt; mệt mỏi","tt","tt","Là tính từ nên phải có 很, 太…了 đứng trước: 我很累, 太累了. Không nói 我是累, cũng không dùng 很累的 làm vị ngữ.","今天我很累。","Jīntiān wǒ hěn lèi.","Hôm nay tôi rất mệt."),
+W("冷","lěng","LÃNH","lạnh; rét","tt","tt","Nói về thời tiết hoặc cảm giác: 天气很冷, 我有点儿冷. Trước tính từ cần 很 hoặc 太 để câu tự nhiên. Trái nghĩa với 热.","今天天气很冷。","Jīntiān tiānqì hěn lěng.","Hôm nay thời tiết rất lạnh."),
+W("里","lǐ","LÝ","trong; bên trong","dt","dd","Từ chỉ phương vị, luôn đặt SAU danh từ: 家里, 教室里; không nói 里家. Sau cụm này thường dùng 有 hoặc 是 để chỉ sự tồn tại.","我在家里看书。","Wǒ zài jiā li kàn shū.","Tôi đọc sách ở trong nhà."),
+W("里边","lǐbian","LÝ BIÊN","bên trong; phía trong","dt","dd","Khác 里, từ này đứng độc lập làm chủ ngữ được: 里边有人. Đồng nghĩa 里面, trái nghĩa 外边.","里边有很多人。","Lǐbian yǒu hěn duō rén.","Bên trong có rất nhiều người."),
+W("两","liǎng","LƯỠNG","hai","số từ","so","Dùng trước lượng từ để chỉ số 2: 两个人, 两点; còn 二 dùng khi đếm số, số thứ tự, ngày tháng: 二月, 十二. Không nói 二个人.","我买了两本书。","Wǒ mǎile liǎng běn shū.","Tôi đã mua hai quyển sách."),
+W("零","líng","LINH","số không; lẻ","số từ","so","Đọc chữ số 0 trong số nhiều chữ số và trong giờ giấc: 十点零五分, 二零二五年. Còn viết tắt bằng ký hiệu 〇.","现在是十点零五分。","Xiànzài shì shí diǎn líng wǔ fēn.","Bây giờ là mười giờ năm phút."),
+W("六","liù","LỤC","sáu","số từ","so","Dùng đọc giờ 六点, ngày 六号, tháng 六月 và tiền 六块钱. Khi kết hợp với lượng từ: 六个人.","我们六点吃饭。","Wǒmen liù diǎn chīfàn.","Chúng tôi ăn cơm lúc sáu giờ."),
+W("楼","lóu","LÂU","tòa nhà; tầng lầu","dt","dd","Đứng sau số thì chỉ tầng: 三楼 là tầng 3; hỏi tầng mấy dùng 几楼. Đứng riêng thì chỉ tòa nhà cao tầng.","我家在五楼。","Wǒ jiā zài wǔ lóu.","Nhà tôi ở tầng năm."),
+W("楼上","lóu shàng","LÂU THƯỢNG","trên lầu; tầng trên","dt","dd","Là từ chỉ vị trí, dùng ngay sau 在, 去, 到: 在楼上看书; không thêm 里 phía sau. Trái nghĩa với 楼下.","他在楼上看书。","Tā zài lóushàng kàn shū.","Anh ấy đọc sách ở trên lầu."),
+W("楼下","lóu xià","LÂU HẠ","dưới lầu; tầng dưới","dt","dd","Thường đi với 在 hoặc 等: 我在楼下等你. Làm trạng ngữ nơi chốn phải đứng trước động từ, không đặt cuối câu.","我在楼下等你。","Wǒ zài lóuxià děng nǐ.","Tôi đợi bạn ở dưới lầu."),
+W("路","lù","LỘ","đường; tuyến xe","dt","dd","Chỉ con đường, đồng thời chỉ tuyến xe buýt: 几路车, 一路车. Cụm hay gặp là 走路 nghĩa là đi bộ.","我走路去学校。","Wǒ zǒulù qù xuéxiào.","Tôi đi bộ đến trường."),
+W("路口","lùkǒu","LỘ KHẨU","đầu đường; ngã ba, ngã tư","dt","dd","Chỉ chỗ các con đường giao nhau, hay dùng khi chỉ đường: 前边的路口. Ngã tư nói đủ là 十字路口.","前边有一个路口。","Qiánbian yǒu yí gè lùkǒu.","Phía trước có một ngã tư."),
+W("路上","lùshang","LỘ THƯỢNG","trên đường; dọc đường","dt","dd","Vừa chỉ mặt đường vừa chỉ lúc đang đi đường: 他在路上. Chữ 上 đọc nhẹ, khác 上 mang thanh 4 khi nói phía trên.","他在路上打电话。","Tā zài lùshang dǎ diànhuà.","Anh ấy gọi điện thoại trên đường."),
+W("妈妈","māma","MA MA","mẹ; má","dt","ng","Là cách gọi trong khẩu ngữ, chữ thứ hai đọc nhẹ; văn viết trang trọng dùng 母亲. Xưng hô trực tiếp gọi 妈 hoặc 妈妈.","我妈妈是老师。","Wǒ māma shì lǎoshī.","Mẹ tôi là giáo viên."),
+W("马路","mǎlù","MÃ LỘ","đường cái; đường phố","dt","dd","Chỉ đường lớn có xe chạy, khác 路 nghĩa chung. Qua đường nói 过马路, không nói 过路.","过马路要看车。","Guò mǎlù yào kàn chē.","Qua đường phải nhìn xe."),
+W("马上","mǎshàng","MÃ THƯỢNG","ngay lập tức; lát nữa thôi","pt","tg","Là phó từ nên đứng trước động từ: 马上来; rất hay dùng chung với 就: 马上就到. Không đặt ở cuối câu.","我马上就来。","Wǒ mǎshàng jiù lái.","Tôi đến ngay đây."),
+W("吗","ma","MA","trợ từ tạo câu hỏi có hoặc không","trợ từ","np","Thêm vào cuối câu trần thuật để thành câu hỏi: 你好吗？Không dùng chung với câu đã có 什么, 几, 哪 hoặc câu chính phản kiểu 去不去.","你是老师吗？","Nǐ shì lǎoshī ma?","Bạn là giáo viên phải không?"),
+W("买","mǎi","MÃI","mua","đt","dt","Chú ý phân biệt với 卖 (bán) cả chữ viết lẫn thanh điệu. Kết cấu hay gặp: 给 + người + 买 + đồ: 给妈妈买花.","我想买一件衣服。","Wǒ xiǎng mǎi yí jiàn yīfu.","Tôi muốn mua một cái áo."),
+W("慢","màn","MẠN","chậm","tt","tt","Hay dùng trong bổ ngữ trình độ 说得很慢 và trong lời dặn 慢点儿, 慢走. Trái nghĩa với 快.","请你说慢一点儿。","Qǐng nǐ shuō màn yìdiǎnr.","Xin bạn nói chậm một chút."),
+W("忙","máng","MANG","bận; bận rộn","tt","tt","Làm tính từ cần 很 đứng trước: 我很忙; cũng làm động từ mang tân ngữ: 忙工作. Hỏi thăm thường dùng 你忙吗？","我今天很忙。","Wǒ jīntiān hěn máng.","Hôm nay tôi rất bận."),
+W("毛","máo","MAO","hào; một phần mười đồng","dt","so","Đơn vị tiền khẩu ngữ bằng 1/10 块, văn viết là 角: 三块五毛. Khi đứng cuối thường lược bỏ: nói 三块五.","这个面包三块五毛。","Zhège miànbāo sān kuài wǔ máo.","Cái bánh mì này ba đồng năm hào."),
+W("没","méi","MỘT","không; chưa","pt","np","Dùng phủ định 有 và phủ định việc đã xảy ra: 没吃, 没去; còn 不 dùng cho hiện tại, tương lai và ý muốn. Sau 没 không được thêm 了.","我没吃饭。","Wǒ méi chīfàn.","Tôi chưa ăn cơm."),
+W("没关系","méi guānxi","MỘT QUAN HỆ","không sao; không có gì","cụm từ","gt","Dùng để đáp lại lời xin lỗi 对不起; còn đáp lại 谢谢 thì phải dùng 不客气. Nói gọn hơn là 没事儿.","没关系，我有时间。","Méi guānxi, wǒ yǒu shíjiān.","Không sao, tôi có thời gian."),
+W("没什么","méi shénme","MỘT THẬM MA","không có gì; chẳng sao","cụm từ","gt","Dùng khi khiêm tốn đáp lời cảm ơn hoặc lời hỏi thăm. Có thể mang danh từ theo sau: 没什么事, 没什么问题.","没什么，我很好。","Méi shénme, wǒ hěn hǎo.","Không có gì, tôi vẫn khỏe."),
+W("没事儿","méi shìr","MỘT SỰ NHI","không sao đâu; rảnh, không bận","cụm từ","gt","Khẩu ngữ có âm uốn lưỡi: vừa đáp lời xin lỗi, vừa nghĩa là đang rảnh: 今天我没事儿.","我没事儿，你走吧。","Wǒ méi shìr, nǐ zǒu ba.","Tôi không sao đâu, bạn đi đi."),
+W("没有","méiyǒu","MỘT HỮU","không có; chưa","đt","dt","Là dạng phủ định duy nhất của 有, tuyệt đối không nói 不有. Còn dùng phủ định hành động quá khứ: 我没有去.","我没有姐姐。","Wǒ méiyǒu jiějie.","Tôi không có chị gái."),
+W("妹妹","mèimei","MUỘI MUỘI","em gái","dt","ng","Tiếng Trung phân anh chị em theo tuổi và giới: 姐姐 và 妹妹, 哥哥 và 弟弟; không có từ chung như em của tiếng Việt.","我有一个妹妹。","Wǒ yǒu yí gè mèimei.","Tôi có một em gái."),
+W("门","mén","MÔN","cửa; cánh cửa","dt","dv","Đi với động từ 开 và 关: 开门, 关门. Lượng từ chuẩn là 扇, ở trình độ HSK 1 dùng 个 cũng chấp nhận được.","请你开门。","Qǐng nǐ kāi mén.","Xin bạn mở cửa."),
+W("门口","ménkǒu","MÔN KHẨU","cửa ra vào; trước cửa","dt","dd","Chỉ khoảng không gian ngay trước cửa, đi với 在 hoặc 到: 在学校门口. Không thêm 里 phía sau.","我在门口等你。","Wǒ zài ménkǒu děng nǐ.","Tôi đợi bạn ở cửa."),
+W("门票","ménpiào","MÔN PHIẾU","vé vào cửa","dt","dv","Chỉ vé vào công viên, bảo tàng; hỏi giá nói 门票多少钱？Khác 票 nghĩa rộng gồm cả vé xe, vé tàu.","门票多少钱？","Ménpiào duōshao qián?","Vé vào cửa bao nhiêu tiền?"),
+W("们","men","MÔN","hậu tố chỉ số nhiều của người","trợ từ","np","Chỉ gắn sau từ chỉ người: 我们, 学生们; không nói 书们. Nếu phía trước đã có số lượng thì không dùng 们: sai khi nói 三个学生们.","老师们都很忙。","Lǎoshīmen dōu hěn máng.","Các thầy cô đều rất bận."),
+W("米饭","mǐfàn","MỄ PHẠN","cơm; cơm trắng","dt","an","Chỉ riêng cơm đã nấu, lượng từ là 碗: 一碗米饭; còn 饭 nghĩa rộng là bữa ăn. Đi với động từ 吃.","我想吃米饭。","Wǒ xiǎng chī mǐfàn.","Tôi muốn ăn cơm."),
+W("面包","miànbāo","DIỆN BAO","bánh mì","dt","an","Lượng từ dùng 个 hoặc 块: 两个面包. Kết hợp với 吃 và 买, không dùng 喝.","我买了两个面包。","Wǒ mǎile liǎng gè miànbāo.","Tôi đã mua hai cái bánh mì."),
+W("面条儿","miàntiáor","DIỆN ĐIỀU NHI","mì; mì sợi","dt","an","Lượng từ là 碗: 一碗面条儿. Người Việt hay nói nhầm 喝面条儿, phải dùng 吃面条儿.","我喜欢吃面条儿。","Wǒ xǐhuan chī miàntiáor.","Tôi thích ăn mì."),
+W("名字","míngzi","DANH TỰ","tên; tên gọi","dt","ng","Hỏi tên thân mật: 你叫什么名字？Trả lời dùng 叫 chứ không dùng 是. Hỏi riêng họ thì nói 你姓什么.","你叫什么名字？","Nǐ jiào shénme míngzi?","Bạn tên là gì?"),
+W("明白","míngbai","MINH BẠCH","hiểu; hiểu rõ","đt","dt","Chỉ việc hiểu ra vấn đề: 我明白了; phủ định là 不明白 hoặc 没明白. Khác 知道 chỉ biết một thông tin.","你明白了吗？","Nǐ míngbai le ma?","Bạn hiểu rồi chứ?"),
+W("明年","míngnián","MINH NIÊN","năm sau; sang năm","dt","tg","Là danh từ thời gian, đứng đầu câu hoặc trước động từ, không cần 在: 明年我去中国. Cùng nhóm với 去年, 今年.","明年我要去中国。","Míngnián wǒ yào qù Zhōngguó.","Sang năm tôi sẽ đi Trung Quốc."),
+W("明天","míngtiān","MINH THIÊN","ngày mai","dt","tg","Danh từ thời gian đặt trước động từ hoặc đầu câu; không nói 在明天. Cùng nhóm với 昨天, 今天.","明天我们去学校。","Míngtiān wǒmen qù xuéxiào.","Ngày mai chúng tôi đến trường."),
+W("拿","ná","NÃ","cầm; lấy; mang","đt","dt","Chỉ động tác dùng tay, thường có bổ ngữ xu hướng theo sau: 拿来, 拿去, 拿走. Khác 带 nghĩa là mang theo bên mình.","妈妈拿来了米饭。","Māma nálái le mǐfàn.","Mẹ mang cơm đến rồi."),
+W("哪","nǎ","NA","nào; cái nào","đại từ","np","Sau nó phải có lượng từ hoặc số cộng lượng từ: 哪个, 哪本书; hỏi nơi chốn thì dùng 哪儿. Chú ý phân biệt với 那 (kia) đọc thanh 4.","你是哪国人？","Nǐ shì nǎ guó rén?","Bạn là người nước nào?"),
+W("哪里","nǎ lǐ","NA LÝ","ở đâu; chỗ nào","đại từ","dd","Dùng hỏi vị trí: 在 + 哪里. Đồng nghĩa 哪儿 nhưng 哪里 thiên về văn viết và tiếng miền Nam Trung Quốc.","你在哪里工作？","Nǐ zài nǎlǐ gōngzuò?","Bạn làm việc ở đâu?"),
+W("哪儿","nǎr","NA NHI","ở đâu; chỗ nào","đại từ","dd","Khẩu ngữ Bắc Kinh, đọc uốn lưỡi. Hỏi nơi chốn: 去哪儿？ Không thêm 吗 vào câu đã có 哪儿.","你去哪儿？","Nǐ qù nǎr?","Bạn đi đâu vậy?"),
+W("哪些","nǎxiē","NA TA","những cái nào; những ai","đại từ","np","Hỏi về số nhiều, thay cho 哪个 khi cần nhiều đối tượng. Sau 哪些 không dùng lượng từ: nói 哪些书 chứ không nói 哪些本书.","你想买哪些东西？","Nǐ xiǎng mǎi nǎxiē dōngxi?","Bạn muốn mua những thứ nào?"),
+W("那","nà","NA","kia; đó; vậy thì","đại từ","np","Chỉ vật ở xa, đối lập với 这 (này). Kết cấu: 那 + lượng từ + danh từ, ví dụ 那个人. Cũng làm liên từ nghĩa 'vậy thì'.","那是我的书。","Nà shì wǒ de shū.","Kia là sách của tôi."),
+W("那边","nàbian","NA BIÊN","bên kia; phía đó","đại từ","dd","Chỉ phương hướng xa người nói, thường đi với 在: 在那边. Người Việt hay quên rằng 那边 tự thân là danh từ chỉ nơi chốn, không cần thêm 里.","洗手间在那边。","Xǐshǒujiān zài nàbian.","Nhà vệ sinh ở bên kia."),
+W("那里","nà lǐ","NA LÝ","ở đó; chỗ đó","đại từ","dd","Chỉ nơi chốn xa, cặp đối với 这里. Sau tên người phải thêm 那里 mới thành nơi chốn: 我妈妈那里.","我在那里等你。","Wǒ zài nàlǐ děng nǐ.","Tôi đợi bạn ở đó."),
+W("那儿","nàr","NA NHI","ở đó; chỗ đó","đại từ","dd","Biến thể khẩu ngữ của 那里, đọc uốn lưỡi, hay dùng ở miền Bắc Trung Quốc. Đối lập với 这儿.","他不在那儿。","Tā bù zài nàr.","Anh ấy không có ở đó."),
+W("那些","nàxiē","NA TA","những cái đó; những người đó","đại từ","np","Số nhiều của 那个. Sau 那些 tuyệt đối không dùng lượng từ: nói 那些人 chứ không nói 那些个人.","那些人是我朋友。","Nàxiē rén shì wǒ péngyou.","Những người đó là bạn tôi."),
+W("奶","nǎi","NÃI","sữa; vú","dt","an","Ít khi đứng một mình, thường ghép: 牛奶 (sữa bò), 奶茶 (trà sữa), 奶奶 (bà nội).","我每天喝奶。","Wǒ měitiān hē nǎi.","Ngày nào tôi cũng uống sữa."),
+W("奶奶","nǎinai","NÃI NÃI","bà nội","dt","ng","Chỉ mẹ của bố. Bà ngoại là 外婆 hoặc 姥姥, người Việt rất hay nhầm hai từ này. Đọc chữ thứ hai nhẹ giọng.","我奶奶今年八十岁。","Wǒ nǎinai jīnnián bāshí suì.","Bà nội tôi năm nay tám mươi tuổi."),
+W("男","nán","NAM","nam; đàn ông","tt","ng","Không đứng một mình làm chủ ngữ, phải ghép: 男人, 男生, 男朋友. Trên biển nhà vệ sinh viết 男 nghĩa là dành cho nam.","这是男厕所。","Zhè shì nán cèsuǒ.","Đây là nhà vệ sinh nam."),
+W("男孩儿","nánháir","NAM HÀI NHI","bé trai; cậu bé","dt","ng","Chỉ trẻ em nam hoặc thanh niên trẻ, lượng từ dùng 个. Đọc liền âm uốn lưỡi ở cuối: nánhár.","那个男孩儿很高。","Nàge nánháir hěn gāo.","Cậu bé đó rất cao."),
+W("男朋友","nánpéngyou","NAM BẰNG HỮU","bạn trai","dt","ng","Chỉ người yêu là nam, không phải bạn nam bình thường. Bạn nam thường nói 男的朋友 hoặc 男同学.","她有男朋友了。","Tā yǒu nánpéngyou le.","Cô ấy có bạn trai rồi."),
+W("男人","nánrén","NAM NHÂN","đàn ông; người nam","dt","ng","Chỉ nam giới trưởng thành. Chữ 人 đọc nhẹ. Khi nói lịch sự về người lạ nên dùng 男士 thay vì 男人.","他是一个好男人。","Tā shì yí ge hǎo nánrén.","Anh ấy là một người đàn ông tốt."),
+W("男生","nánshēng","NAM SINH","nam sinh; con trai","dt","ng","Vốn chỉ học sinh nam, nay dùng rộng cho thanh niên nam. Sắc thái trẻ trung hơn 男人.","我们班男生很多。","Wǒmen bān nánshēng hěn duō.","Lớp chúng tôi có rất nhiều nam sinh."),
+W("南","nán","NAM","hướng nam","dt","dd","Là từ chỉ phương hướng, thường ghép 南边, 南方 hoặc đứng sau danh từ: 河南. Người Trung Quốc nói thứ tự 东南西北, khác tiếng Việt.","中国南部很热。","Zhōngguó nánbù hěn rè.","Miền nam Trung Quốc rất nóng."),
+W("南边","nánbian","NAM BIÊN","phía nam; mé nam","dt","dd","Kết cấu định vị: A 在 B 的南边. Chữ 边 đọc nhẹ. Có thể thay bằng 南面 với nghĩa tương đương.","学校在我家南边。","Xuéxiào zài wǒ jiā nánbian.","Trường học ở phía nam nhà tôi."),
+W("难","nán","NAN","khó; khó khăn","tt","tt","Trái nghĩa với 容易 (dễ). Thường dùng 很难 + động từ: 很难学. Không dùng 难 một mình làm vị ngữ, phải có phó từ như 很, 太.","汉语很难吗？","Hànyǔ hěn nán ma?","Tiếng Trung khó lắm không?"),
+W("呢","ne","NI","nhỉ; thế còn... thì sao","trợ từ","np","Đặt cuối câu hỏi lược bớt: 我很好，你呢？ Cũng dùng cuối câu hỏi có từ để hỏi cho mềm giọng. Không dùng chung với 吗.","你呢？你去不去？","Nǐ ne? Nǐ qù bu qù?","Còn bạn thì sao? Bạn có đi không?"),
+W("能","néng","NĂNG","có thể; có khả năng","đt","np","Động từ năng nguyện, chỉ khả năng khách quan hoặc được phép. Phủ định là 不能. Khác 会 (biết làm do học) và 可以 (xin phép).","我今天不能去。","Wǒ jīntiān bù néng qù.","Hôm nay tôi không thể đi được."),
+W("你","nǐ","NHĨ","bạn; anh; chị; mày","đại từ","ng","Ngôi hai số ít, không phân biệt tuổi tác giới tính. Với người lớn tuổi hoặc trang trọng phải đổi sang 您.","你好吗？","Nǐ hǎo ma?","Bạn khỏe không?"),
+W("你们","nǐmen","NHĨ MÔN","các bạn; các anh chị","đại từ","ng","Số nhiều của 你, thêm 们. Sau 你们 không thêm số lượng nữa. Không dùng 您们, dạng đó không chuẩn.","你们是学生吗？","Nǐmen shì xuésheng ma?","Các bạn là học sinh phải không?"),
+W("年","nián","NIÊN","năm","dt","tg","Tự thân là lượng từ, không thêm 个: nói 三年 chứ không nói 三个年. Khác 月 và 星期 đều cần 个.","我学中文两年了。","Wǒ xué Zhōngwén liǎng nián le.","Tôi học tiếng Trung được hai năm rồi."),
+W("您","nín","NHÂM","ngài; ông; bà (kính ngữ)","đại từ","gt","Dạng lịch sự của 你, dùng với người lớn tuổi, thầy cô, khách hàng. Không có dạng số nhiều 您们, phải nói 您们两位 hoặc 各位.","您好，请坐。","Nín hǎo, qǐng zuò.","Chào ngài, mời ngồi ạ."),
+W("牛奶","niúnǎi","NGƯU NÃI","sữa bò; sữa tươi","dt","an","Lượng từ dùng 杯 (ly) hoặc 瓶 (chai). Đi với động từ 喝 chứ không dùng 吃.","我想喝一杯牛奶。","Wǒ xiǎng hē yì bēi niúnǎi.","Tôi muốn uống một ly sữa."),
+W("女","nǚ","NỮ","nữ; phụ nữ","tt","ng","Không đứng riêng làm chủ ngữ, phải ghép: 女人, 女生, 女儿. Chú ý phát âm ü tròn môi, không đọc thành nu.","她是女老师。","Tā shì nǚ lǎoshī.","Cô ấy là giáo viên nữ."),
+W("女儿","nǚ'ér","NỮ NHI","con gái (của mình)","dt","ng","Chỉ con gái ruột, khác 女孩儿 (bé gái nói chung). Viết pinyin có dấu ngăn cách nǚ'ér.","我有一个女儿。","Wǒ yǒu yí ge nǚ'ér.","Tôi có một cô con gái."),
+W("女孩儿","nǚháir","NỮ HÀI NHI","bé gái; cô gái","dt","ng","Chỉ trẻ em nữ hoặc cô gái trẻ nói chung, không mang nghĩa quan hệ huyết thống như 女儿.","那个女孩儿很漂亮。","Nàge nǚháir hěn piàoliang.","Cô bé đó rất xinh."),
+W("女朋友","nǚpéngyou","NỮ BẰNG HỮU","bạn gái","dt","ng","Chỉ người yêu là nữ. Muốn nói bạn bè nữ bình thường phải dùng 女的朋友 hoặc 女同学.","他没有女朋友。","Tā méiyǒu nǚpéngyou.","Anh ấy không có bạn gái."),
+W("女人","nǚrén","NỮ NHÂN","phụ nữ; đàn bà","dt","ng","Chỉ nữ giới trưởng thành. Trong hoàn cảnh lịch sự nên dùng 女士 vì 女人 nghe hơi suồng sã.","那个女人是我妈妈。","Nàge nǚrén shì wǒ māma.","Người phụ nữ đó là mẹ tôi."),
+W("女生","nǚshēng","NỮ SINH","nữ sinh; con gái","dt","ng","Vốn chỉ học sinh nữ, nay dùng chung cho các bạn nữ trẻ. Cặp đôi với 男生.","我们班女生不多。","Wǒmen bān nǚshēng bù duō.","Lớp tôi không có nhiều nữ sinh."),
+W("旁边","pángbiān","BÀNG BIÊN","bên cạnh; kế bên","dt","dd","Kết cấu: A 在 B 旁边, giữa B và 旁边 có thể thêm 的. Không cần thêm giới từ như tiếng Việt.","他坐在我旁边。","Tā zuò zài wǒ pángbiān.","Anh ấy ngồi bên cạnh tôi."),
+W("跑","pǎo","BÃO","chạy","đt","dt","Thường thêm bổ ngữ: 跑步 (chạy bộ), 跑得快 (chạy nhanh). Muốn nói chạy nhanh phải dùng 得: 他跑得很快.","他跑得很快。","Tā pǎo de hěn kuài.","Anh ấy chạy rất nhanh."),
+W("朋友","péngyou","BẰNG HỮU","bạn; bạn bè","dt","ng","Lượng từ dùng 个. Kết hợp thường gặp: 交朋友 (kết bạn), 好朋友 (bạn thân). Chữ 友 đọc nhẹ.","他是我的好朋友。","Tā shì wǒ de hǎo péngyou.","Anh ấy là bạn thân của tôi."),
+W("票","piào","PHIẾU","vé","dt","dv","Lượng từ dùng 张. Ghép: 电影票, 火车票, 买票 (mua vé). Không nhầm với 漂 trong 漂亮.","我买了两张票。","Wǒ mǎi le liǎng zhāng piào.","Tôi đã mua hai cái vé."),
+W("七","qī","THẤT","bảy; số 7","số từ","so","Đọc thanh 1. Khi đứng trước chữ thanh 4 trong khẩu ngữ có thể biến điệu nhẹ. Ghép giờ: 七点 (bảy giờ).","我们七点上课。","Wǒmen qī diǎn shàngkè.","Bảy giờ chúng tôi vào học."),
+W("起","qǐ","KHỞI","dậy; bắt đầu; nổi lên","đt","dt","Ít đứng một mình, hay làm bổ ngữ xu hướng: 起来, 起床, 一起 (cùng nhau). Nhớ mặt chữ để học các từ ghép.","我们一起去吧。","Wǒmen yìqǐ qù ba.","Chúng ta cùng đi nhé."),
+W("起床","qǐ chuáng","KHỞI SÀNG","ngủ dậy; rời giường","đt","dt","Là cụm động tân, không thêm tân ngữ phía sau. Muốn nói dậy lúc mấy giờ đặt thời gian trước: 我七点起床.","我每天六点起床。","Wǒ měitiān liù diǎn qǐchuáng.","Ngày nào tôi cũng dậy lúc sáu giờ."),
+W("起来","qǐ lái","KHỞI LAI","đứng lên; dậy; bắt đầu","đt","dt","Làm bổ ngữ xu hướng sau động từ: 站起来, 想起来. Khi có tân ngữ thì chen vào giữa: 想起来 thành 想起他来.","请站起来。","Qǐng zhàn qǐlái.","Xin mời đứng dậy."),
+W("汽车","qìchē","KHÍ XA","xe hơi; ô tô","dt","dd","Lượng từ dùng 辆. Đi với 开 (lái) hoặc 坐 (ngồi đi): 开汽车, 坐汽车. Ở đại lục hay nói gọn là 车.","我爸爸有一辆汽车。","Wǒ bàba yǒu yí liàng qìchē.","Bố tôi có một chiếc ô tô."),
+W("前","qián","TIỀN","phía trước; trước","dt","dd","Chỉ vị trí hoặc thời gian trước. Thường ghép 前边, 前天, 以前. Trái nghĩa với 后.","我前几天很忙。","Wǒ qián jǐ tiān hěn máng.","Mấy hôm trước tôi rất bận."),
+W("前边","qiánbian","TIỀN BIÊN","phía trước; đằng trước","dt","dd","Kết cấu: A 在 B 前边. Chữ 边 đọc nhẹ, có thể thay bằng 前面. Trái nghĩa 后边.","学校在前边。","Xuéxiào zài qiánbian.","Trường học ở phía trước."),
+W("前天","qiántiān","TIỀN THIÊN","hôm kia","dt","tg","Trước 昨天 một ngày. Từ chỉ thời gian đặt trước động từ: 我前天去了 chứ không đặt cuối câu.","我前天见到他了。","Wǒ qiántiān jiàndào tā le.","Hôm kia tôi đã gặp anh ấy."),
+W("钱","qián","TIỀN","tiền; tiền bạc","dt","dv","Hỏi giá dùng 多少钱？ Kết hợp: 花钱 (tiêu tiền), 有钱 (giàu). Đơn vị đếm là 块 trong khẩu ngữ.","这个多少钱？","Zhège duōshao qián?","Cái này bao nhiêu tiền?"),
+W("钱包","qiánbāo","TIỀN BAO","ví tiền; bóp","dt","dv","Lượng từ dùng 个. Kết hợp thường gặp: 我的钱包不见了 (tôi mất ví). Khác 包 (túi xách).","我的钱包在哪儿？","Wǒ de qiánbāo zài nǎr?","Ví tiền của tôi ở đâu?"),
+W("请","qǐng","THỈNH","mời; xin; nhờ","đt","gt","Đặt đầu câu để nói lịch sự: 请 + động từ, ví dụ 请喝茶. Cũng nghĩa là mời ai làm gì: 我请你吃饭.","请喝茶。","Qǐng hē chá.","Mời uống trà."),
+W("请假","qǐng jià","THỈNH GIẢ","xin nghỉ phép","đt","hc","Cụm động tân, có thể tách: 请一天假 (xin nghỉ một ngày). Không nói 请假一天 theo kiểu tiếng Việt.","我今天想请假。","Wǒ jīntiān xiǎng qǐngjià.","Hôm nay tôi muốn xin nghỉ."),
+W("请进","qǐng jìn","THỈNH TIẾN","mời vào","cụm từ","gt","Câu nói cố định khi có người gõ cửa. Đáp lại tiếng gõ cửa nên nói 请进 thay vì 进来.","请进，坐吧。","Qǐng jìn, zuò ba.","Mời vào, ngồi đi ạ."),
+W("请问","qǐngwèn","THỈNH VẤN","xin hỏi; cho hỏi","cụm từ","gt","Đặt ở đầu câu hỏi để mở lời lịch sự với người lạ, sau đó mới nêu câu hỏi. Không đặt ở cuối câu.","请问，洗手间在哪儿？","Qǐngwèn, xǐshǒujiān zài nǎr?","Xin hỏi, nhà vệ sinh ở đâu ạ?"),
+W("请坐","qǐng zuò","THỈNH TỌA","mời ngồi","cụm từ","gt","Câu lịch sự mời khách ngồi, thường đi cùng 你好 hoặc 请进. Lịch sự hơn nữa thì nói 您请坐.","您好，请坐。","Nín hǎo, qǐng zuò.","Chào ngài, mời ngồi ạ."),
+W("球","qiú","CẦU","quả bóng; bóng","dt","dv","Thường đi với động từ 打 (打球 - chơi bóng) hoặc 踢 (踢球 - đá bóng). Ghép tên môn: 足球 (bóng đá), 篮球 (bóng rổ).","我们下午去打球。","Wǒmen xiàwǔ qù dǎ qiú.","Chiều nay chúng tôi đi chơi bóng."),
+W("去","qù","KHỨ","đi; đi đến","đt","dt","Kết cấu: 去 + nơi chốn + làm gì, ví dụ 去学校学习. Ngược nghĩa với 来 (đến đây); 去 là đi xa khỏi người nói.","我明天去中国。","Wǒ míngtiān qù Zhōngguó.","Ngày mai tôi đi Trung Quốc."),
+W("去年","qùnián","KHỨ NIÊN","năm ngoái","dt","tg","Là danh từ thời gian nên đứng trước động từ, không cần giới từ 在: nói 我去年来 chứ không nói 我来去年. Cùng nhóm với 今年, 明年.","去年我来了北京。","Qùnián wǒ lái le Běijīng.","Năm ngoái tôi đã đến Bắc Kinh."),
+W("热","rè","NHIỆT","nóng; nóng bức","tt","tt","Tính từ đơn thường cần 很 đứng trước: 天气很热. Trái nghĩa với 冷; nói về đồ ăn nóng cũng dùng 热.","今天天气很热。","Jīntiān tiānqì hěn rè.","Hôm nay trời rất nóng."),
+W("人","rén","NHÂN","người","dt","ng","Lượng từ dùng 个: 三个人. Ghép sau tên nước để chỉ quốc tịch: 中国人, 越南人.","这里有很多人。","Zhèlǐ yǒu hěn duō rén.","Ở đây có rất nhiều người."),
+W("认识","rènshi","NHẬN THỨC","quen biết; nhận ra","đt","dt","Đi với người hoặc chữ: 认识他, 认识这个字. Khác 知道 (biết thông tin), 认识 nhấn mạnh đã tiếp xúc, nhận ra được.","我不认识这个字。","Wǒ bú rènshi zhège zì.","Tôi không biết chữ này."),
+W("认真","rènzhēn","NHẬN CHÂN","nghiêm túc; chăm chỉ","tt","tt","Làm trạng ngữ phải thêm 地: 认真地学习. Thường nói 很认真, 不认真; đi với 学习, 工作, 听.","他学习很认真。","Tā xuéxí hěn rènzhēn.","Anh ấy học rất nghiêm túc."),
+W("日","rì","NHẬT","ngày; mặt trời","dt","tg","Dùng trong văn viết khi ghi ngày: 5月1日; khi nói miệng người Trung thường dùng 号 thay cho 日.","今天是九月十日。","Jīntiān shì jiǔ yuè shí rì.","Hôm nay là ngày 10 tháng 9."),
+W("日期","rìqī","NHẬT KỲ","ngày tháng; thời điểm","dt","tg","Chỉ ngày tháng cụ thể trên giấy tờ, vé, hợp đồng. Hay hỏi 日期是几号？ Khác 时间 vốn chỉ cả giờ giấc.","这个日期对不对？","Zhège rìqī duì bu duì?","Ngày tháng này có đúng không?"),
+W("肉","ròu","NHỤC","thịt","dt","an","Ghép với tên con vật ở trước: 牛肉, 鱼肉, 猪肉. Là danh từ không đếm được, dùng lượng từ 块 hoặc 斤.","我喜欢吃牛肉。","Wǒ xǐhuan chī niúròu.","Tôi thích ăn thịt bò."),
+W("三","sān","TAM","ba; số 3","số từ","so","Trước danh từ phải có lượng từ: 三个人, 三本书. Đọc số điện thoại vẫn đọc là sān, khác với 一 hay đổi thanh.","我有三个中国朋友。","Wǒ yǒu sān ge Zhōngguó péngyou.","Tôi có ba người bạn Trung Quốc."),
+W("山","shān","SƠN","núi","dt","dd","Lượng từ là 座: 一座山. Thường nói 爬山 (leo núi), 上山, 下山.","我们明天去爬山。","Wǒmen míngtiān qù pá shān.","Ngày mai chúng tôi đi leo núi."),
+W("商场","shāngchǎng","THƯƠNG TRƯỜNG","trung tâm thương mại; siêu thị lớn","dt","dd","Chỉ nơi lớn có nhiều gian hàng, quy mô hơn 商店 (cửa hàng nhỏ). Hay nói 去商场买东西, 逛商场.","妈妈去商场买东西了。","Māma qù shāngchǎng mǎi dōngxi le.","Mẹ đi trung tâm thương mại mua đồ rồi."),
+W("商店","shāngdiàn","THƯƠNG ĐIẾM","cửa hàng; tiệm","dt","dd","Chỉ cửa hàng nhỏ bán lẻ, nhỏ hơn 商场. Ghép theo mặt hàng: 书店, 花店 cũng theo mẫu này.","商店里有很多水果。","Shāngdiàn lǐ yǒu hěn duō shuǐguǒ.","Trong cửa hàng có rất nhiều hoa quả."),
+W("上","shàng","THƯỢNG","trên; ở trên","dt","np","Đặt SAU danh từ để chỉ vị trí: 桌子上, 书上 - người Việt hay nhầm đặt trước như 'trên bàn'. Cũng làm động từ: 上车, 上课.","书在桌子上。","Shū zài zhuōzi shàng.","Quyển sách ở trên bàn."),
+W("上班","shàng bān","THƯỢNG BAN","đi làm; làm việc","đt","dt","Là cụm ly hợp, chen từ vào giữa: 上了班, 上一天班. Trái nghĩa 下班; không nói 上班公司 mà nói 去公司上班.","我爸爸八点上班。","Wǒ bàba bā diǎn shàng bān.","Bố tôi tám giờ đi làm."),
+W("上边","shàngbian","THƯỢNG BIÊN","phía trên; bên trên","dt","np","Đứng sau danh từ + 的 hoặc dùng độc lập: 桌子的上边. Cùng nhóm với 下边, 里边, 外边.","猫在椅子上边。","Māo zài yǐzi shàngbian.","Con mèo ở phía trên cái ghế."),
+W("上车","shàng chē","THƯỢNG XA","lên xe","đt","dd","Cụm ly hợp, trái nghĩa 下车. Chú ý tiếng Trung dùng 上 cho xe buýt, tàu, còn xe hơi nhỏ nhiều khi dùng 上车 vẫn đúng.","请你快点上车。","Qǐng nǐ kuài diǎn shàng chē.","Mời bạn lên xe nhanh một chút."),
+W("上次","shàng cì","THƯỢNG THỨ","lần trước","dt","tg","Đứng trước động từ như trạng ngữ thời gian: 上次我去过. Cùng nhóm 这次 (lần này), 下次 (lần sau).","上次我们在这儿见面。","Shàng cì wǒmen zài zhèr jiànmiàn.","Lần trước chúng ta gặp nhau ở đây."),
+W("上课","shàng kè","THƯỢNG KHÓA","lên lớp; vào học","đt","hc","Cụm ly hợp: 上了三节课. Trái nghĩa 下课; dùng cho cả thầy dạy và trò học.","我们八点开始上课。","Wǒmen bā diǎn kāishǐ shàng kè.","Chúng tôi bắt đầu vào học lúc tám giờ."),
+W("上网","shàng wǎng","THƯỢNG VÕNG","lên mạng; vào Internet","đt","dt","Cụm ly hợp: 上了一个小时网. Thường nói 上网看电影, 上网买东西.","我喜欢在家上网。","Wǒ xǐhuan zài jiā shàng wǎng.","Tôi thích lên mạng ở nhà."),
+W("上午","shàngwǔ","THƯỢNG NGỌ","buổi sáng","dt","tg","Chỉ khoảng 8 giờ đến 12 giờ trưa, đứng trước động từ: 我上午有课. Cùng nhóm 中午, 下午; khác 早上 (sáng sớm).","上午我有汉语课。","Shàngwǔ wǒ yǒu Hànyǔ kè.","Buổi sáng tôi có tiết tiếng Hán."),
+W("上学","shàng xué","THƯỢNG HỌC","đi học; đến trường","đt","hc","Cụm ly hợp chỉ việc đi học ở trường nói chung, khác 上课 là vào tiết học cụ thể. Nói 去学校上学.","弟弟今年开始上学了。","Dìdi jīnnián kāishǐ shàng xué le.","Em trai năm nay bắt đầu đi học rồi."),
+W("少","shǎo","THIỂU","ít","tt","tt","Làm định ngữ phải có 很: 很少的人, không nói 少人. Trái nghĩa 多; đọc shào thì nghĩa là trẻ (少年).","今天来的人很少。","Jīntiān lái de rén hěn shǎo.","Hôm nay người đến rất ít."),
+W("谁","shéi","THÙY","ai","đại từ","np","Câu hỏi giữ nguyên trật tự, không đảo và không thêm 吗: 他是谁？ Cũng đọc là shuí.","那个人是谁？","Nàge rén shì shéi?","Người kia là ai?"),
+W("身上","shēnshang","THÂN THƯỢNG","trên người; trong người","dt","np","Chỉ vật mang theo hoặc mặc trên người: 身上有钱, 身上穿着衣服. Thường đi với 有, 带.","我身上没有钱。","Wǒ shēnshang méiyǒu qián.","Trên người tôi không có tiền."),
+W("身体","shēntǐ","THÂN THỂ","sức khỏe; cơ thể","dt","ng","Hay nói 身体好, 身体不好 để chỉ sức khỏe, chứ không chỉ nghĩa thân xác. Câu chúc quen thuộc: 身体健康.","爷爷的身体很好。","Yéye de shēntǐ hěn hǎo.","Sức khỏe của ông rất tốt."),
+W("什么","shénme","THẬP MA","gì; cái gì","đại từ","np","Đặt đúng vị trí của thành phần cần hỏi, không đảo lên đầu: 你吃什么？ Ghép: 什么时候, 为什么.","你叫什么名字？","Nǐ jiào shénme míngzi?","Bạn tên là gì?"),
+W("生病","shēng bìng","SINH BỆNH","ốm; bị bệnh","đt","ng","Là động từ ly hợp nên không có tân ngữ phía sau: nói 他生病了, không nói 他生病他. Muốn nói ốm nặng: 生了大病.","他生病了，没来上课。","Tā shēng bìng le, méi lái shàng kè.","Anh ấy bị ốm nên không đến lớp."),
+W("生气","shēng qì","SINH KHÍ","tức giận; nổi giận","đt","tt","Ly hợp, giận ai thì dùng 对 hoặc 生某人的气: 他生我的气. Không nói 生气我.","妈妈生气了，我很难过。","Māma shēng qì le, wǒ hěn nánguò.","Mẹ giận rồi, tôi rất buồn."),
+W("生日","shēngrì","SINH NHẬT","sinh nhật","dt","tg","Câu chúc: 生日快乐. Hỏi ngày sinh: 你的生日是几月几号？","今天是我的生日。","Jīntiān shì wǒ de shēngrì.","Hôm nay là sinh nhật của tôi."),
+W("十","shí","THẬP","mười; số 10","số từ","so","Ghép số lớn theo mẫu 十一 (11), 二十 (20), 三十五 (35). Đọc giờ: 十点 (10 giờ).","我们班有十个学生。","Wǒmen bān yǒu shí ge xuésheng.","Lớp chúng tôi có mười học sinh."),
+W("时候","shíhou","THỜI HẬU","lúc; khi","dt","tg","Hay dùng trong 什么时候 (khi nào) và 的时候 (lúc mà): 吃饭的时候. Chỉ thời điểm, không chỉ độ dài như 时间.","你什么时候来我家？","Nǐ shénme shíhou lái wǒ jiā?","Khi nào bạn đến nhà tôi?"),
+W("时间","shíjiān","THỜI GIAN","thời gian","dt","tg","Chỉ khoảng thời gian dài ngắn, đi với 有/没有: 我没有时间. Đừng nhầm với 时候 vốn chỉ một thời điểm.","我今天没有时间。","Wǒ jīntiān méiyǒu shíjiān.","Hôm nay tôi không có thời gian."),
+W("事","shì","SỰ","việc; chuyện","dt","dv","Lượng từ là 件: 一件事. Câu quen thuộc 你有什么事？ và 没事 (không sao đâu).","我今天有事，不能去。","Wǒ jīntiān yǒu shì, bù néng qù.","Hôm nay tôi có việc, không đi được."),
+W("试","shì","THÍ","thử; thử nghiệm","đt","dt","Hay lặp lại thành 试试 cho nhẹ giọng: 你试试. Dùng khi thử quần áo, thử món ăn, thử làm việc gì.","这件衣服你试试吧。","Zhè jiàn yīfu nǐ shìshi ba.","Bộ quần áo này bạn thử xem."),
+W("是","shì","THỊ","là","đt","np","Nối hai danh từ: A 是 B; phủ định là 不是. Không dùng 是 trước tính từ, nói 我很好 chứ không nói 我是好.","我是越南人。","Wǒ shì Yuènán rén.","Tôi là người Việt Nam."),
+W("是不是","shì bu shì","THỊ BẤT THỊ","có phải không; phải không","cụm từ","np","Là câu hỏi chính phản, đã dùng thì không thêm 吗 ở cuối. Đặt trước vị ngữ hoặc cuối câu: 你是不是学生？","你是不是中国人？","Nǐ shì bu shì Zhōngguó rén?","Bạn có phải là người Trung Quốc không?"),
+W("手","shǒu","THỦ","tay; bàn tay","dt","ng","Lượng từ 只 hoặc 双: 两只手. Ghép nhiều từ thông dụng: 手机, 洗手, 手表.","吃饭前要洗手。","Chī fàn qián yào xǐ shǒu.","Trước khi ăn cơm phải rửa tay."),
+W("手机","shǒujī","THỦ CƠ","điện thoại di động","dt","dv","Lượng từ dùng 个 hoặc 部. Hay đi với 打 (打手机), 看, 玩: 玩手机 nghĩa là nghịch điện thoại.","这是我的新手机。","Zhè shì wǒ de xīn shǒujī.","Đây là điện thoại mới của tôi."),
+W("书","shū","THƯ","sách","dt","hc","Lượng từ là 本: 一本书, không dùng 个. Đi với 看书, 读书, 买书.","我买了两本汉语书。","Wǒ mǎi le liǎng běn Hànyǔ shū.","Tôi đã mua hai quyển sách tiếng Hán."),
+W("书包","shūbāo","THƯ BAO","cặp sách; balo đi học","dt","hc","Lượng từ là 个. Chỉ riêng cặp đựng sách vở đi học, khác 包 là túi nói chung.","我的书包里有很多书。","Wǒ de shūbāo lǐ yǒu hěn duō shū.","Trong cặp sách của tôi có rất nhiều sách."),
+W("书店","shūdiàn","THƯ ĐIẾM","hiệu sách; nhà sách","dt","dd","Cấu tạo theo mẫu mặt hàng + 店 giống 商店, 饭店. Hay nói 去书店买书.","我常去书店看书。","Wǒ cháng qù shūdiàn kàn shū.","Tôi thường đến hiệu sách đọc sách."),
+W("树","shù","THỤ","cây; cây cối","dt","dv","Lượng từ là 棵: 一棵树. Chú ý phân biệt với 书 (shū) chỉ khác thanh điệu.","门前有一棵大树。","Mén qián yǒu yī kē dà shù.","Trước cửa có một cây to."),
+W("水","shuǐ","THỦY","nước","dt","an","Danh từ không đếm được, dùng 杯 hoặc 瓶: 一杯水. Ghép: 热水, 水果, 喝水.","我想喝一杯水。","Wǒ xiǎng hē yī bēi shuǐ.","Tôi muốn uống một cốc nước."),
+W("水果","shuǐguǒ","THỦY QUẢ","hoa quả; trái cây","dt","an","Là danh từ chỉ chung, dùng 些 hoặc 点: 一些水果. Đi với 吃 chứ không dùng 喝: 吃水果.","我每天都吃水果。","Wǒ měitiān dōu chī shuǐguǒ.","Ngày nào tôi cũng ăn hoa quả."),
+W("睡","shuì","THỤY","ngủ","đt","dt","Thường dùng kèm bổ ngữ hoặc tân ngữ: 睡觉, 睡得好, 睡了八个小时. Ít khi đứng một mình.","昨天我睡得很好。","Zuótiān wǒ shuì de hěn hǎo.","Hôm qua tôi ngủ rất ngon."),
+W("睡觉","shuì jiào","THỤY GIÁC","ngủ; đi ngủ","đt","dt","Ly hợp nên chèn từ vào giữa: 睡了一个好觉, 睡午觉. Không nói 睡觉了两个小时 mà nói 睡了两个小时觉.","我每天十点睡觉。","Wǒ měitiān shí diǎn shuì jiào.","Ngày nào tôi cũng đi ngủ lúc mười giờ."),
+W("说","shuō","THUYẾT","nói; nói rằng","đt","gt","Đi với ngôn ngữ: 说汉语, 说英语 - dùng 说 chứ không dùng 讲话 ở trình độ này. Có thể dẫn lời: 他说他很忙.","他会说汉语。","Tā huì shuō Hànyǔ.","Anh ấy biết nói tiếng Hán."),
+W("说话","shuō huà","THUYẾT THOẠI","nói chuyện; nói","đt","gt","Ly hợp, không mang tân ngữ: nói 跟他说话, không nói 说话他. Khác 说 vốn đi kèm nội dung cụ thể.","上课的时候别说话。","Shàng kè de shíhou bié shuō huà.","Lúc đang học đừng nói chuyện."),
+W("四","sì","TỨ","bốn; số 4","số từ","so","Đọc số điện thoại thì đọc là sì; khi làm số thứ tự thêm 第: 第四. Người Việt hay lẫn phát âm sì với 十 shí, chú ý 四 không uốn lưỡi.","我家有四个人。","Wǒ jiā yǒu sì ge rén.","Nhà tôi có bốn người."),
+W("送","sòng","TỐNG","tặng; đưa; tiễn","đt","dt","Hai nghĩa chính: 送 + người + 东西 (tặng ai cái gì) và 送 + người + 回家/去学校 (đưa, tiễn ai đi đâu). Khác 给 chỉ là đưa cho.","我送你一本书。","Wǒ sòng nǐ yì běn shū.","Tôi tặng bạn một quyển sách."),
+W("岁","suì","TUẾ","tuổi","dt","so","Là lượng từ chỉ tuổi, đứng sau số: số + 岁. Hỏi tuổi trẻ em dùng 几岁, hỏi người lớn dùng 多大. Không cần thêm 是 hay động từ: 我二十岁。","我妹妹七岁了。","Wǒ mèimei qī suì le.","Em gái tôi bảy tuổi rồi."),
+W("他","tā","THA","anh ấy; ông ấy; hắn","đại từ","ng","Ngôi thứ ba số ít chỉ nam giới, làm chủ ngữ hoặc tân ngữ. Thêm 的 thành 他的 (của anh ấy). Phát âm giống 她 nhưng viết khác, chú ý khi viết chính tả.","他是我的老师。","Tā shì wǒ de lǎoshī.","Anh ấy là thầy giáo của tôi."),
+W("他们","tāmen","THA MÔN","họ; bọn họ (nam hoặc chung)","đại từ","ng","Dùng cho nhóm toàn nam hoặc nhóm có cả nam lẫn nữ. 们 chỉ dùng với người, không nói 书们. Sở hữu: 他们的家。","他们都是学生。","Tāmen dōu shì xuéshēng.","Họ đều là học sinh."),
+W("她","tā","THA","cô ấy; chị ấy; bà ấy","đại từ","ng","Ngôi thứ ba số ít chỉ nữ giới, bộ 女 bên trái giúp phân biệt với 他. Nghe nói giống hệt 他, chỉ phân biệt được khi viết.","她是我姐姐。","Tā shì wǒ jiějie.","Cô ấy là chị gái tôi."),
+W("她们","tāmen","THA MÔN","họ (toàn nữ)","đại từ","ng","Chỉ dùng khi cả nhóm đều là nữ; chỉ cần có một nam thì phải chuyển sang 他们. Đây là lỗi người Việt hay quên.","她们是我的朋友。","Tāmen shì wǒ de péngyǒu.","Họ là bạn của tôi."),
+W("太","tài","THÁI","quá; quá mức","pt","tt","Kết cấu cố định 太 + tính từ + 了: 太好了, 太贵了。Mang sắc thái than phiền hoặc cảm thán mạnh, khác 很 chỉ là rất.","今天太热了。","Jīntiān tài rè le.","Hôm nay nóng quá."),
+W("天","tiān","THIÊN","ngày; trời; bầu trời","dt","tg","Bản thân 天 đã là lượng từ, nói 三天 chứ không nói 三个天. Ghép: 今天, 明天, 昨天, 每天。","我在这儿住三天。","Wǒ zài zhèr zhù sān tiān.","Tôi ở đây ba ngày."),
+W("天气","tiānqì","THIÊN KHÍ","thời tiết","dt","tt","Thường đi với 怎么样: 今天天气怎么样？Và với các tính từ 好, 冷, 热。Không đếm bằng 个.","今天天气很好。","Jīntiān tiānqì hěn hǎo.","Hôm nay thời tiết rất đẹp."),
+W("听","tīng","THÍNH","nghe","đt","dt","听 chỉ hành động nghe chủ động: 听音乐, 听老师说。Muốn nói nghe hiểu phải dùng bổ ngữ kết quả 听懂; nghe thấy dùng 听见.","我喜欢听中国音乐。","Wǒ xǐhuān tīng Zhōngguó yīnyuè.","Tôi thích nghe nhạc Trung Quốc."),
+W("听到","tīngdào","THÍNH ĐÁO","nghe được; nghe thấy","đt","dt","Động từ 听 cộng bổ ngữ kết quả 到, nhấn mạnh đã tiếp nhận được thông tin. Phủ định dùng 没听到 chứ không dùng 不听到.","我听到你说的话了。","Wǒ tīngdào nǐ shuō de huà le.","Tôi đã nghe được lời bạn nói."),
+W("听见","tīng jiàn","THÍNH KIẾN","nghe thấy","đt","dt","Nhấn mạnh tai bắt được âm thanh, thiên về cảm nhận giác quan hơn 听到. Phủ định 没听见; chèn 得/不 thành 听得见 và 听不见.","你听见了吗？","Nǐ tīngjiàn le ma?","Bạn có nghe thấy không?"),
+W("听写","tīngxiě","THÍNH TẢ","nghe viết; chính tả","đt","hc","Vừa là động từ vừa là danh từ trong lớp học: 我们听写吧 hoặc 今天有听写。Thường đi với 做 hay 考.","老师让我们听写。","Lǎoshī ràng wǒmen tīngxiě.","Thầy giáo bảo chúng tôi viết chính tả."),
+W("同学","tóngxué","ĐỒNG HỌC","bạn học; bạn cùng lớp","dt","hc","Ngoài nghĩa bạn học, giáo viên còn dùng để gọi học sinh: 同学们好。Đếm bằng 个. Đừng nhầm với 朋友 là bạn nói chung.","他是我的同学。","Tā shì wǒ de tóngxué.","Anh ấy là bạn học của tôi."),
+W("图书馆","túshūguǎn","ĐỒ THƯ QUÁN","thư viện","dt","dd","Chỉ địa điểm nên hay đi với 在 hoặc 去: 在图书馆看书, 去图书馆。Đếm bằng 个 hoặc 家.","我去图书馆看书。","Wǒ qù túshūguǎn kàn shū.","Tôi đến thư viện đọc sách."),
+W("外","wài","NGOẠI","ngoài; bên ngoài","dt","dd","Là từ chỉ phương vị, thường đứng sau danh từ: 门外, 教室外。Đứng một mình ít dùng, nên dùng 外边 cho tự nhiên.","门外有一个人。","Mén wài yǒu yí ge rén.","Ngoài cửa có một người."),
+W("外边","wàibian","NGOẠI BIÊN","bên ngoài; phía ngoài","dt","dd","Danh từ phương vị đầy đủ, có thể tự làm chủ ngữ hay tân ngữ: 外边很冷, 在外边等。Sau danh từ thường lược 边: 教室外边.","外边有点儿冷。","Wàibian yǒudiǎnr lěng.","Bên ngoài hơi lạnh."),
+W("外国","wàiguó","NGOẠI QUỐC","nước ngoài","dt","dd","Hay làm định ngữ: 外国人, 外国朋友, 外国菜。Nói người nước ngoài là 外国人, không nói 外国的人.","他是外国人。","Tā shì wàiguó rén.","Anh ấy là người nước ngoài."),
+W("外语","wàiyǔ","NGOẠI NGỮ","ngoại ngữ; tiếng nước ngoài","dt","hc","Thường đi với 学, 说, 会: 学外语, 说外语。Chỉ tên cụ thể thì dùng 汉语, 英语 chứ không dùng 外语.","我想学一门外语。","Wǒ xiǎng xué yì mén wàiyǔ.","Tôi muốn học một ngoại ngữ."),
+W("玩儿","wánr","NGOẠN NHI","chơi; vui chơi","đt","dt","Âm r hóa là cách nói Bắc Kinh, viết 玩 cũng được. Đi chơi ở đâu: 去 + nơi chốn + 玩儿。Không dùng cho chơi thể thao, đá bóng phải nói 踢足球.","我们去公园玩儿吧。","Wǒmen qù gōngyuán wánr ba.","Chúng ta đi công viên chơi nhé."),
+W("晚","wǎn","VÃN","muộn; trễ; tối","tt","tg","Trái nghĩa với 早. Làm vị ngữ: 你来晚了。Cũng làm gốc ghép từ chỉ buổi tối: 晚上, 晚饭.","对不起，我来晚了。","Duìbùqǐ, wǒ lái wǎn le.","Xin lỗi, tôi đến muộn rồi."),
+W("晚饭","wǎnfàn","VÃN PHẠN","bữa tối; cơm tối","dt","an","Đi với động từ 吃 hoặc 做: 吃晚饭, 做晚饭。Cùng nhóm với 早饭 và 午饭. Không nói 喝晚饭.","我们一起吃晚饭吧。","Wǒmen yìqǐ chī wǎnfàn ba.","Chúng ta cùng ăn cơm tối nhé."),
+W("晚上","wǎnshang","VÃN THƯỢNG","buổi tối","dt","tg","Từ chỉ thời gian, đứng trước động từ hoặc đầu câu: 我晚上看电视。Không cần 在. Ghép giờ: 晚上八点.","晚上我在家看书。","Wǎnshang wǒ zài jiā kàn shū.","Buổi tối tôi ở nhà đọc sách."),
+W("网上","wǎng shang","VÕNG THƯỢNG","trên mạng; trực tuyến","dt","dv","Là cụm phương vị, hầu như luôn đi với 在: 在网上买东西, 在网上看电影。Thiếu 在 là lỗi rất hay gặp.","我在网上买东西。","Wǒ zài wǎng shang mǎi dōngxi.","Tôi mua đồ trên mạng."),
+W("网友","wǎngyǒu","VÕNG HỮU","bạn trên mạng","dt","ng","Ghép từ 网 (mạng) và 朋友 (bạn), đếm bằng 个. Chỉ người quen qua Internet, khác 同学 hay 朋友 ngoài đời.","他是我的网友。","Tā shì wǒ de wǎngyǒu.","Anh ấy là bạn trên mạng của tôi."),
+W("忘","wàng","VONG","quên","đt","dt","Thường phải có 了 vì là việc đã xảy ra: 我忘了。Hay đi với động từ khác: 忘了带书。Ít khi đứng trần một mình.","我忘了他的名字。","Wǒ wàng le tā de míngzi.","Tôi quên tên anh ấy rồi."),
+W("忘记","wàngjì","VONG KÝ","quên; quên mất","đt","dt","Trang trọng hơn 忘, có thể mang tân ngữ dài hoặc cả mệnh đề: 忘记做作业。Phủ định dùng 没忘记 chứ không dùng 不忘记.","我忘记买米了。","Wǒ wàngjì mǎi mǐ le.","Tôi quên mua gạo rồi."),
+W("问","wèn","VẤN","hỏi","đt","gt","Mang hai tân ngữ: 问 + người + việc, ví dụ 问老师问题。Mở lời lịch sự dùng 请问。Khác 请求 là nhờ vả.","我想问你一个问题。","Wǒ xiǎng wèn nǐ yí ge wèntí.","Tôi muốn hỏi bạn một câu."),
+W("我","wǒ","NGÃ","tôi; mình; tớ","đại từ","ng","Ngôi thứ nhất số ít, dùng cho mọi giới. Sở hữu là 我的, nhưng với người thân và nơi ở thường lược 的: 我家, 我妈妈.","我是越南人。","Wǒ shì Yuènán rén.","Tôi là người Việt Nam."),
+W("我们","wǒmen","NGÃ MÔN","chúng tôi; chúng ta","đại từ","ng","Bao gồm hoặc không bao gồm người nghe đều được; muốn nhấn mạnh có cả người nghe thì dùng 咱们. Rủ rê hay đi với 吧: 我们走吧。","我们是好朋友。","Wǒmen shì hǎo péngyǒu.","Chúng tôi là bạn tốt."),
+W("五","wǔ","NGŨ","năm; số 5","số từ","so","Đứng trước lượng từ: 五个, 五本。Chỉ ngày và tháng: 五月, 五号。Thứ Sáu là 星期五.","我买了五个苹果。","Wǒ mǎi le wǔ ge píngguǒ.","Tôi đã mua năm quả táo."),
+W("午饭","wǔfàn","NGỌ PHẠN","bữa trưa; cơm trưa","dt","an","Đi với 吃 hoặc 做: 吃午饭。Cùng bộ với 早饭, 晚饭. Giờ ăn nói 中午吃午饭, không nói 午饭时候.","我中午在学校吃午饭。","Wǒ zhōngwǔ zài xuéxiào chī wǔfàn.","Buổi trưa tôi ăn cơm trưa ở trường."),
+W("西","xī","TÂY","phía tây; tây","dt","dd","Từ chỉ phương hướng, ít đứng một mình, thường ghép: 西边, 西方, 西南。Trong 东西 (đồ vật) thì đọc nhẹ là dōngxi, nghĩa khác hẳn.","我家在城市的西边。","Wǒ jiā zài chéngshì de xībian.","Nhà tôi ở phía tây thành phố."),
+W("西边","xībian","TÂY BIÊN","phía tây; bên tây","dt","dd","Danh từ phương vị hoàn chỉnh, đi với 在 hoặc 的: 在西边, 学校的西边。Cùng nhóm với 东边, 南边, 北边.","商店在学校西边。","Shāngdiàn zài xuéxiào xībian.","Cửa hàng ở phía tây trường học."),
+W("洗","xǐ","TẨY","rửa; giặt; gội","đt","dt","Một từ dùng cho nhiều việc: 洗手 (rửa tay), 洗衣服 (giặt quần áo), 洗头 (gội đầu), 洗澡 (tắm). Tiếng Việt tách nhiều từ, tiếng Trung chỉ một.","吃饭前要洗手。","Chīfàn qián yào xǐ shǒu.","Trước khi ăn cơm phải rửa tay."),
+W("洗手间","xǐshǒujiān","TẨY THỦ GIAN","nhà vệ sinh","dt","dd","Cách nói lịch sự, dùng nơi công cộng, thay cho 厕所 hơi thô. Hỏi đường: 洗手间在哪儿？","请问，洗手间在哪儿？","Qǐngwèn, xǐshǒujiān zài nǎr?","Xin hỏi, nhà vệ sinh ở đâu ạ?"),
+W("喜欢","xǐhuan","HỈ HOAN","thích; ưa thích","đt","dt","Theo sau là danh từ hoặc cả động từ: 喜欢中国菜, 喜欢看电影。Phủ định là 不喜欢. Mức độ nhẹ hơn 爱.","我很喜欢看书。","Wǒ hěn xǐhuān kàn shū.","Tôi rất thích đọc sách."),
+W("下","xià","HẠ","dưới; xuống; sau","dt","dd","Vừa chỉ vị trí dưới (桌子下), vừa là động từ đi xuống (下楼, 下车), vừa chỉ lần sau (下次, 下个月).","书在桌子下。","Shū zài zhuōzi xià.","Quyển sách ở dưới bàn."),
+W("下班","xià bān","HẠ BAN","tan làm; hết giờ làm","đt","dt","Là động từ ly hợp, không mang tân ngữ; muốn nói giờ thì đặt trước: 五点下班。Trái nghĩa 上班.","我五点下班。","Wǒ wǔ diǎn xià bān.","Tôi tan làm lúc năm giờ."),
+W("下边","xiàbian","HẠ BIÊN","phía dưới; bên dưới","dt","dd","Danh từ phương vị, đứng sau danh từ có hoặc không có 的: 桌子下边。Trái nghĩa 上边.","猫在桌子下边。","Māo zài zhuōzi xiàbian.","Con mèo ở dưới gầm bàn."),
+W("下车","xià chē","HẠ XA","xuống xe","đt","dd","Động từ ly hợp, nơi xuống đặt trước bằng 在: 在这儿下车。Trái nghĩa 上车. Không nói 下车这儿.","我在前边下车。","Wǒ zài qiánbian xià chē.","Tôi xuống xe ở phía trước."),
+W("下次","xià cì","HẠ THỨ","lần sau","dt","tg","Từ chỉ thời gian, đứng đầu câu hoặc trước động từ: 下次再说。Cùng nhóm 上次 (lần trước), 这次 (lần này).","下次我请你吃饭。","Xià cì wǒ qǐng nǐ chīfàn.","Lần sau tôi mời bạn ăn cơm."),
+W("下课","xià kè","HẠ KHÓA","tan học; hết tiết","đt","hc","Động từ ly hợp, chèn từ vào giữa: 下了课。Trái nghĩa 上课. Nói tan học rồi thì thêm 了: 下课了。","我们十点下课。","Wǒmen shí diǎn xià kè.","Chúng tôi tan học lúc mười giờ."),
+W("下午","xiàwǔ","HẠ NGỌ","buổi chiều","dt","tg","Từ chỉ thời gian đứng trước động từ, không cần 在: 我下午去。Ghép giờ đặt trước số: 下午三点. Cùng nhóm 上午, 中午.","下午我去买东西。","Xiàwǔ wǒ qù mǎi dōngxi.","Buổi chiều tôi đi mua đồ."),
+W("下雨","xià yǔ","HẠ VŨ","mưa; trời mưa","đt","tt","Câu vô chủ ngữ, nói thẳng 下雨了 nghĩa là trời mưa rồi. Không nói 天气下雨. Cùng kiểu với 下雪.","外边下雨了。","Wàibian xià yǔ le.","Bên ngoài trời mưa rồi."),
+W("先","xiān","TIÊN","trước; trước tiên","pt","np","Đứng trước động từ, hay đi cặp với 再 hoặc 然后: 先...再...。Chỉ thứ tự hành động, khác 以前 chỉ thời gian quá khứ.","我们先吃饭，再看电影。","Wǒmen xiān chīfàn, zài kàn diànyǐng.","Chúng ta ăn cơm trước, rồi xem phim sau."),
+W("先生","xiānsheng","TIÊN SINH","ông; ngài; chồng","dt","ng","Đặt sau họ để gọi lịch sự: 王先生。Cũng dùng chỉ chồng mình: 我先生。Khác tiếng Việt, đây không có nghĩa là thầy giáo.","王先生是我的老师。","Wáng xiānsheng shì wǒ de lǎoshī.","Ông Vương là thầy giáo của tôi."),
+W("现在","xiànzài","HIỆN TẠI","bây giờ; hiện nay","dt","tg","Đứng đầu câu hoặc trước động từ: 现在几点？我现在很忙。Không cần 在 đi kèm.","现在几点了？","Xiànzài jǐ diǎn le?","Bây giờ là mấy giờ rồi?"),
+W("想","xiǎng","TƯỞNG","muốn; nghĩ; nhớ","đt","dt","Ba nghĩa: muốn làm gì (想 + động từ), nghĩ rằng (我想他会来), nhớ nhung (我想家). Phủ định là 不想. Khác 要 vì 想 nhẹ và lịch sự hơn.","我想喝水。","Wǒ xiǎng hē shuǐ.","Tôi muốn uống nước."),
+W("小","xiǎo","TIỂU","nhỏ; bé; ít tuổi","tt","tt","Trái nghĩa với 大. Thường đứng trước danh từ: 小 + danh từ. Còn dùng gọi thân mật người ít tuổi hơn: 小王 (bé Vương, cậu Vương).","这个杯子很小。","Zhège bēizi hěn xiǎo.","Cái cốc này rất nhỏ."),
+W("小孩儿","xiǎoháir","TIỂU HÀI NHI","trẻ con; đứa trẻ","dt","ng","Lượng từ đi kèm là 个: 一个小孩儿. Dạng viết không có 儿 là 小孩; người Việt hay quên uốn lưỡi khi đọc âm -r.","那个小孩儿很可爱。","Nàge xiǎoháir hěn kě'ài.","Đứa trẻ đó rất dễ thương."),
+W("小姐","xiǎojiě","TIỂU THƯ","cô; quý cô (cách gọi phụ nữ trẻ)","dt","ng","Đặt sau họ: 王小姐 (cô Vương). Ở Trung Quốc đại lục hiện nay gọi trống không 小姐 có thể bị hiểu xấu, nên dùng 女士 hoặc 美女 an toàn hơn.","王小姐是我的老师。","Wáng xiǎojiě shì wǒ de lǎoshī.","Cô Vương là giáo viên của tôi."),
+W("小朋友","xiǎopéngyǒu","TIỂU BẰNG HỮU","bạn nhỏ; các cháu (cách người lớn gọi trẻ em)","dt","ng","Là cách người lớn xưng hô thân mật với trẻ em, không phải nghĩa 'bạn nhỏ tuổi'. Dùng để gọi trực tiếp: 小朋友，你好！","小朋友们都很高兴。","Xiǎopéngyǒumen dōu hěn gāoxìng.","Các bạn nhỏ đều rất vui."),
+W("小时","xiǎoshí","TIỂU THÌ","giờ; tiếng đồng hồ","dt","tg","Chỉ khoảng thời gian dài bao lâu, khác 点 chỉ thời điểm mấy giờ. Nói 两个小时 (hai tiếng), không nói 二个小时.","我学了两个小时。","Wǒ xué le liǎng gè xiǎoshí.","Tôi đã học hai tiếng đồng hồ."),
+W("小学","xiǎoxué","TIỂU HỌC","trường tiểu học; bậc tiểu học","dt","hc","Đi với 上: 上小学 (học tiểu học). Phân biệt bậc học: 小学 - 中学 - 大学.","我妹妹在上小学。","Wǒ mèimei zài shàng xiǎoxué.","Em gái tôi đang học tiểu học."),
+W("小学生","xiǎoxuéshēng","TIỂU HỌC SINH","học sinh tiểu học","dt","hc","Cấu tạo 小学 + 生. Tương tự có 中学生, 大学生; lượng từ dùng 个 hoặc 名.","他是一个小学生。","Tā shì yí gè xiǎoxuéshēng.","Cậu ấy là một học sinh tiểu học."),
+W("笑","xiào","TIẾU","cười; cười nhạo","đt","dt","Cười ai đó dùng 笑 + người, mang nghĩa chê cười. Cười vui thường nói 笑了 hoặc kết hợp 笑着 + động từ khác.","她笑得很开心。","Tā xiào de hěn kāixīn.","Cô ấy cười rất vui vẻ."),
+W("写","xiě","TẢ","viết","đt","hc","Tân ngữ thường là 字, 名字, 信: 写汉字. Muốn nói viết xong dùng 写完, viết sai dùng 写错.","请写你的名字。","Qǐng xiě nǐ de míngzi.","Xin hãy viết tên của bạn."),
+W("谢谢","xièxie","TẠ TẠ","cảm ơn","đt","gt","Chữ thứ hai đọc nhẹ. Có thể thêm đối tượng ngay sau: 谢谢你, 谢谢老师. Đáp lại bằng 不客气 hoặc 没关系.","谢谢你的帮助。","Xièxie nǐ de bāngzhù.","Cảm ơn sự giúp đỡ của bạn."),
+W("新","xīn","TÂN","mới","tt","tt","Trái nghĩa 旧. Đứng trực tiếp trước danh từ không cần 的: 新衣服, 新朋友. Làm vị ngữ phải thêm 很: 这本书很新.","我买了一件新衣服。","Wǒ mǎi le yí jiàn xīn yīfu.","Tôi đã mua một bộ quần áo mới."),
+W("新年","xīnnián","TÂN NIÊN","năm mới","dt","tg","Câu chúc quen thuộc là 新年快乐. Tết Nguyên đán của người Trung Quốc gọi riêng là 春节.","新年快乐！","Xīnnián kuàilè!","Chúc mừng năm mới!"),
+W("星期","xīngqī","TINH KỲ","tuần; thứ (trong tuần)","dt","tg","Thêm số để chỉ thứ: 星期一 đến 星期六; Chủ nhật là 星期日 hoặc 星期天, không nói 星期七. Chỉ số tuần dùng 一个星期.","这个星期我很忙。","Zhège xīngqī wǒ hěn máng.","Tuần này tôi rất bận."),
+W("星期日","xīngqīrì","TINH KỲ NHẬT","chủ nhật","dt","tg","Là cách nói thiên về văn viết, đồng nghĩa với 星期天 dùng khi nói. Trước 星期日 không cần giới từ 在: 星期日我休息.","星期日我不上班。","Xīngqīrì wǒ bú shàngbān.","Chủ nhật tôi không đi làm."),
+W("星期天","xīngqītiān","TINH KỲ THIÊN","chủ nhật","dt","tg","Dùng nhiều trong khẩu ngữ, còn 星期日 hay gặp trên lịch và văn bản. Cả hai đều đúng, không nói 星期七.","星期天你做什么？","Xīngqītiān nǐ zuò shénme?","Chủ nhật bạn làm gì?"),
+W("行","xíng","HÀNH","được; ổn; đi","đt","gt","Trong khẩu ngữ dùng để đồng ý: 行！ Phủ định là 不行 (không được). Lưu ý chữ này còn đọc háng trong 银行.","行，我们六点见。","Xíng, wǒmen liù diǎn jiàn.","Được, sáu giờ chúng ta gặp nhau."),
+W("休息","xiūxi","HƯU TỨC","nghỉ ngơi","đt","dt","Là động từ không mang tân ngữ; thời lượng đặt sau: 休息一会儿, 休息两天. Không nói 休息一个假.","你累了，休息一下儿吧。","Nǐ lèi le, xiūxi yíxiàr ba.","Bạn mệt rồi, nghỉ một chút đi."),
+W("学","xué","HỌC","học","đt","hc","Mang tân ngữ trực tiếp: 学汉语, 学开车. Ngắn gọn hơn 学习 và thường dùng trong khẩu ngữ.","我学汉语两年了。","Wǒ xué Hànyǔ liǎng nián le.","Tôi học tiếng Trung hai năm rồi."),
+W("学生","xuéshēng","HỌC SINH","học sinh; sinh viên","dt","hc","Lượng từ dùng 个 hoặc 名. Người dạy là 老师; phân biệt 学生 (người học) với 学习 (việc học).","我是大学学生。","Wǒ shì dàxué xuéshēng.","Tôi là sinh viên đại học."),
+W("学习","xuéxí","HỌC TẬP","học; học tập","đt","hc","Vừa là động từ vừa là danh từ: 我的学习很好. Trang trọng hơn 学 và có thể dùng độc lập: 他在学习.","我们一起学习汉语。","Wǒmen yìqǐ xuéxí Hànyǔ.","Chúng tôi cùng nhau học tiếng Trung."),
+W("学校","xuéxiào","HỌC HIỆU","trường học","dt","hc","Đi với 去, 在: 去学校, 在学校学习. Người Việt hay nói nhầm 学场; chữ đúng là 校 đọc xiào.","我们的学校很大。","Wǒmen de xuéxiào hěn dà.","Trường của chúng tôi rất lớn."),
+W("学院","xuéyuàn","HỌC VIỆN","học viện; trường (thuộc đại học)","dt","hc","Chỉ trường chuyên ngành hoặc khoa lớn trong đại học, quy mô nhỏ hơn 大学: 外国语学院.","他在外语学院学习。","Tā zài wàiyǔ xuéyuàn xuéxí.","Anh ấy học ở học viện ngoại ngữ."),
+W("要","yào","YẾU","muốn; cần; sẽ; lấy","đt","dt","Đứng trước danh từ nghĩa là muốn lấy: 我要一杯水. Đứng trước động từ nghĩa muốn làm hoặc sắp: 我要走了. Phủ định của ý muốn là 不想, không nói 不要 (nghĩa là đừng).","我要一杯咖啡。","Wǒ yào yì bēi kāfēi.","Tôi muốn một cốc cà phê."),
+W("爷爷","yéye","GIA GIA","ông nội","dt","ng","Chỉ ông bên nội; ông ngoại là 外公 hoặc 姥爷. Chữ thứ hai đọc thanh nhẹ.","我爷爷今年八十岁。","Wǒ yéye jīnnián bāshí suì.","Ông nội tôi năm nay tám mươi tuổi."),
+W("也","yě","DÃ","cũng","pt","np","Luôn đứng trước động từ hoặc tính từ, không đứng cuối câu: 我也去, không nói 我去也. Với tính từ vẫn giữ 很: 我也很忙.","我也是中国人。","Wǒ yě shì Zhōngguó rén.","Tôi cũng là người Trung Quốc."),
+W("页","yè","DIỆP","trang (sách)","dt","dv","Vừa là danh từ vừa là lượng từ, dùng trực tiếp sau số: 第五页, 三页, không thêm 个.","请看第十页。","Qǐng kàn dì shí yè.","Xin hãy xem trang mười."),
+W("一","yī","NHẤT","một","số từ","so","Đọc yī khi đếm hoặc đứng cuối; biến thành yì trước thanh 1, 2, 3 và yí trước thanh 4: 一天 yìtiān, 一个 yíge.","我有一个哥哥。","Wǒ yǒu yí gè gēge.","Tôi có một người anh trai."),
+W("衣服","yīfu","Y PHỤC","quần áo","dt","dv","Lượng từ là 件: 一件衣服. Đi với 穿 (mặc) và 洗 (giặt), không dùng 戴 vốn dành cho mũ và kính.","我今天穿新衣服。","Wǒ jīntiān chuān xīn yīfu.","Hôm nay tôi mặc quần áo mới."),
+W("医生","yīshēng","Y SINH","bác sĩ","dt","ng","Lượng từ dùng 个 hoặc 位. Đi khám nói 看医生 hoặc 看病, không nói 见医生.","我妈妈是医生。","Wǒ māma shì yīshēng.","Mẹ tôi là bác sĩ."),
+W("医院","yīyuàn","Y VIỆN","bệnh viện","dt","dd","Đi với 去 và 在: 去医院看病. Chữ 院 chỉ nơi chốn, giống 学院, 电影院.","他在医院工作。","Tā zài yīyuàn gōngzuò.","Anh ấy làm việc ở bệnh viện."),
+W("一半","yíbàn","NHẤT BÁN","một nửa","số từ","so","一 đọc yí do đứng trước 半 thanh 4. Làm tân ngữ hoặc chủ ngữ trực tiếp: 吃了一半; nói 一半的人 khi bổ nghĩa cho danh từ.","这些菜我吃了一半。","Zhèxiē cài wǒ chī le yíbàn.","Số thức ăn này tôi ăn hết một nửa."),
+W("一会儿","yíhuìr","NHẤT HỘI NHI","một lát; một chốc","dt","tg","一 đọc yí vì 会 mang thanh 4. Đặt sau động từ chỉ thời lượng ngắn: 等一会儿, 睡一会儿; đặt trước động từ nghĩa lát nữa: 一会儿见.","请等一会儿。","Qǐng děng yíhuìr.","Xin đợi một lát."),
+W("一块儿","yíkuàir","NHẤT KHỐI NHI","cùng nhau","pt","np","一 đọc yí trước thanh 4 của 块. Nghĩa như 一起 nhưng đậm chất khẩu ngữ Bắc Kinh, đứng trước động từ: 一块儿去.","我们一块儿吃饭吧。","Wǒmen yíkuàir chīfàn ba.","Chúng ta cùng nhau ăn cơm nhé."),
+W("一下儿","yíxiàr","NHẤT HẠ NHI","một chút; một tí","số từ","np","一 đọc yí trước thanh 4 của 下. Đặt SAU động từ để làm giọng điệu nhẹ nhàng, lịch sự: 看一下儿, 问一下儿.","我看一下儿你的书。","Wǒ kàn yíxiàr nǐ de shū.","Tôi xem sách của bạn một chút."),
+W("一样","yíyàng","NHẤT DẠNG","giống nhau; như nhau","tt","tt","一 đọc yí trước thanh 4 của 样. Kết cấu so sánh: A 跟/和 B 一样 + tính từ, ví dụ 我跟他一样高. Phủ định là 不一样.","我的书跟你的一样。","Wǒ de shū gēn nǐ de yíyàng.","Sách của tôi giống của bạn."),
+W("一边","yìbiān","NHẤT BIÊN","một bên; vừa... vừa...","pt","np","一 đọc yì trước thanh 1 của 边. Kết cấu 一边...一边... diễn tả hai việc cùng lúc: 一边吃一边说.","他一边走一边看书。","Tā yìbiān zǒu yìbiān kàn shū.","Anh ấy vừa đi vừa đọc sách."),
+W("一点儿","yìdiǎnr","NHẤT ĐIỂM NHI","một chút; một ít","số từ","so","一 đọc yì trước thanh 3 của 点. Đứng TRƯỚC danh từ chỉ số lượng ít: 一点儿水; đứng sau tính từ chỉ mức chênh lệch: 便宜一点儿.","我想喝一点儿水。","Wǒ xiǎng hē yìdiǎnr shuǐ.","Tôi muốn uống một chút nước."),
+W("一起","yìqǐ","NHẤT KHỞI","cùng nhau; cùng chỗ","pt","np","一 đọc yì trước thanh 3 của 起. Đứng trước động từ: 一起去; muốn nêu người cùng làm thì dùng 跟...一起: 跟朋友一起玩.","我们一起去学校。","Wǒmen yìqǐ qù xuéxiào.","Chúng tôi cùng nhau đến trường."),
+W("一些","yìxiē","NHẤT TA","một vài; một ít","số từ","so","一 đọc yì trước thanh 1 của 些. Sau 一些 KHÔNG dùng lượng từ: nói 一些书, không nói 一些本书.","我买了一些水果。","Wǒ mǎi le yìxiē shuǐguǒ.","Tôi đã mua một ít hoa quả."),
+W("用","yòng","DỤNG","dùng; sử dụng","đt","dt","Làm giới từ chỉ công cụ, đặt trước động từ chính: 用汉语说, 用手机打电话. Phủ định 不用 nghĩa là không cần.","我用手机看书。","Wǒ yòng shǒujī kàn shū.","Tôi dùng điện thoại để đọc sách."),
+W("有","yǒu","HỮU","có; tồn tại","đt","dt","Phủ định BẮT BUỘC dùng 没有, tuyệt đối không nói 不有. Câu hỏi chính phản là 有没有.","我有两个中国朋友。","Wǒ yǒu liǎng gè Zhōngguó péngyou.","Tôi có hai người bạn Trung Quốc."),
+W("有的","yǒude","HỮU ĐÍCH","có cái; có người; một số","đại từ","np","Chỉ làm chủ ngữ hoặc đứng trước danh từ đã xác định, không làm tân ngữ. Hay dùng lặp: 有的人喜欢茶，有的人喜欢咖啡.","有的学生没来。","Yǒude xuéshēng méi lái.","Có một số học sinh không đến."),
+W("有名","yǒu míng","HỮU DANH","nổi tiếng","tt","tt","Là cụm động tân nên không nhận tân ngữ; muốn nêu lĩnh vực dùng 在...很有名. Làm vị ngữ cần 很: 他很有名.","这个饭馆很有名。","Zhège fànguǎn hěn yǒumíng.","Nhà hàng này rất nổi tiếng."),
+W("有时候","yǒushíhou","HỮU THÌ HẦU","đôi khi; có lúc","pt","tg","Đứng đầu câu hoặc trước động từ. Hay dùng cặp 有时候...有时候... để nêu hai tình huống thay phiên.","我有时候在家看书。","Wǒ yǒushíhou zài jiā kàn shū.","Đôi khi tôi ở nhà đọc sách."),
+W("有些","yǒu xiē","HỮU TA","một số; có phần; hơi","đại từ","np","Làm chủ ngữ hoặc bổ nghĩa danh từ: 有些人. Còn làm phó từ chỉ mức độ nhẹ trước tính từ tiêu cực: 有些累.","有些东西我不认识。","Yǒuxiē dōngxi wǒ bú rènshi.","Có một số thứ tôi không biết."),
+W("有用","yǒuyòng","HỮU DỤNG","hữu ích; có ích","tt","tt","Làm vị ngữ cần 很: 这本书很有用. Trái nghĩa là 没用; không nói 不有用.","学汉语很有用。","Xué Hànyǔ hěn yǒuyòng.","Học tiếng Trung rất hữu ích."),
+W("右","yòu","HỮU","phải; bên phải","dt","dd","Ít khi đứng một mình, thường ghép thành 右边 hoặc 右手. Trái nghĩa với 左.","请向右走。","Qǐng xiàng yòu zǒu.","Xin hãy đi về bên phải."),
+W("右边","yòubian","HỮU BIÊN","bên phải; phía phải","dt","dd","Là từ chỉ nơi chốn, đặt sau 在: 在右边. Muốn nêu mốc thì dùng 在...的右边: 在学校的右边.","银行在医院右边。","Yínháng zài yīyuàn yòubian.","Ngân hàng ở bên phải bệnh viện."),
+W("雨","yǔ","VŨ","mưa","dt","tt","Không dùng một mình làm động từ; nói trời mưa là 下雨. Mưa to là 雨很大, không nói 雨很多.","今天下大雨了。","Jīntiān xià dà yǔ le.","Hôm nay trời mưa to."),
+W("元","yuán","NGUYÊN","đồng (đơn vị tiền Trung Quốc)","dt","so","Là cách nói trong văn viết và trên giá niêm yết; khẩu ngữ dùng 块. Đặt sau số: 五十元.","这本书三十元。","Zhè běn shū sānshí yuán.","Quyển sách này ba mươi đồng."),
+W("远","yuǎn","VIỄN","xa; xa xôi","tt","dd","Trái nghĩa với 近 (gần). Nói khoảng cách dùng kết cấu: A 离 B 很远 (A cách B rất xa), không nói 'A 远 B'.","我家离学校很远。","Wǒ jiā lí xuéxiào hěn yuǎn.","Nhà tôi cách trường rất xa."),
+W("月","yuè","NGUYỆT","tháng; mặt trăng","dt","tg","Đọc tháng bằng số + 月: 一月 (tháng Một), 十二月 (tháng Mười Hai). Đừng nhầm với 个月 chỉ độ dài: 三个月 (ba tháng trời).","我八月去中国。","Wǒ bā yuè qù Zhōngguó.","Tháng Tám tôi đi Trung Quốc."),
+W("再","zài","TÁI","lại; nữa (việc chưa xảy ra)","pt","np","Đặt trước động từ, chỉ sự lặp lại trong tương lai: 再说一次 (nói lại lần nữa). Người Việt hay nhầm với 又 — 又 dùng cho việc đã lặp lại rồi.","请你再说一次。","Qǐng nǐ zài shuō yí cì.","Bạn nói lại một lần nữa nhé."),
+W("再见","zàijiàn","TÁI KIẾN","tạm biệt; hẹn gặp lại","đt","gt","Câu chào lúc chia tay, nghĩa gốc là 'gặp lại'. Có thể ghép: 明天见 (mai gặp), 一会儿见 (lát gặp).","老师，再见！","Lǎoshī, zàijiàn!","Thưa cô, em chào cô ạ!"),
+W("在","zài","TẠI","ở; tại; đang","đt","np","Ba vai: động từ (我在家 - tôi ở nhà), giới từ (在学校学习 - học ở trường, đứng TRƯỚC động từ), phó từ chỉ tiến hành (我在吃饭).","我在家看书。","Wǒ zài jiā kàn shū.","Tôi ở nhà đọc sách."),
+W("在家","zàijiā","TẠI GIA","ở nhà","đt","dd","Kết cấu 在 + 家, dùng để trả lời câu hỏi 你在哪儿？Muốn nói làm gì ở nhà thì thêm động từ phía sau: 在家吃饭.","妈妈今天在家。","Māma jīntiān zàijiā.","Hôm nay mẹ ở nhà."),
+W("早","zǎo","TẢO","sớm; chào buổi sáng","tt","tg","Trái nghĩa với 晚 (muộn). Dùng một mình 早！là lời chào buổi sáng thân mật giữa bạn bè, đồng nghiệp.","你今天来得很早。","Nǐ jīntiān lái de hěn zǎo.","Hôm nay bạn đến rất sớm."),
+W("早饭","zǎofàn","TẢO PHẠN","bữa sáng; cơm sáng","dt","an","Luôn đi với động từ 吃: 吃早饭 (ăn sáng), không dùng 喝. Cùng nhóm với 午饭 (bữa trưa), 晚饭 (bữa tối).","我每天都吃早饭。","Wǒ měi tiān dōu chī zǎofàn.","Ngày nào tôi cũng ăn sáng."),
+W("早上","zǎoshang","TẢO THƯỢNG","buổi sáng (sớm)","dt","tg","Chỉ khoảng sáng sớm đến 9 giờ, sớm hơn 上午. Từ chỉ thời gian đặt TRƯỚC động từ: 我早上跑步, không nói 我跑步早上.","早上好！","Zǎoshang hǎo!","Chào buổi sáng!"),
+W("怎么","zěnme","TRẨM MA","thế nào; làm sao; sao mà","đại từ","np","Hỏi cách thức thì đứng trước động từ: 怎么去 (đi thế nào). Hỏi nguyên nhân dùng 怎么 + không hài lòng; hỏi tính chất dùng 怎么样.","这个字怎么读？","Zhège zì zěnme dú?","Chữ này đọc thế nào?"),
+W("站","zhàn","TRẠM","đứng; nhà ga; bến","đt","dt","Là động từ 'đứng' (站起来 - đứng dậy) và danh từ 'bến, ga': 车站 (bến xe). Trái nghĩa động từ là 坐 (ngồi).","请大家站起来。","Qǐng dàjiā zhàn qǐlái.","Mời mọi người đứng dậy."),
+W("找","zhǎo","TRẢO","tìm; kiếm; trả lại tiền thừa","đt","dt","找 chỉ hành động tìm, chưa chắc thấy; muốn nói tìm thấy phải thêm bổ ngữ 到 hoặc 着. Còn nghĩa thối tiền: 找你五块.","我在找我的手机。","Wǒ zài zhǎo wǒ de shǒujī.","Tôi đang tìm điện thoại của tôi."),
+W("找到","zhǎodào","TRẢO ĐÁO","tìm thấy; tìm được","đt","dt","Động từ 找 + bổ ngữ kết quả 到, nhấn mạnh đã có kết quả. Phủ định dùng 没找到, không dùng 不找到.","我找到我的书了。","Wǒ zhǎodào wǒ de shū le.","Tôi tìm thấy quyển sách của tôi rồi."),
+W("这","zhè","GIÁ","này; cái này","đại từ","np","Chỉ vật ở gần, trái với 那 (kia). Trước danh từ phải có lượng từ: 这本书, 这个人 — người Việt hay quên lượng từ này.","这是我的老师。","Zhè shì wǒ de lǎoshī.","Đây là cô giáo của tôi."),
+W("这边","zhèbian","GIÁ BIÊN","bên này; phía này","đại từ","dd","Chỉ phương hướng, phạm vi rộng hơn 这里. Thường đi với 来/去/在: 到这边来 (lại đây).","请你到这边来。","Qǐng nǐ dào zhèbian lái.","Mời bạn qua bên này."),
+W("这里","zhèlǐ","GIÁ LÝ","ở đây; chỗ này","đại từ","dd","Là từ chỉ nơi chốn nên dùng sau 在/到/从: 在这里. Sau danh từ chỉ người phải thêm 这里 mới thành nơi chốn: 我这里 (chỗ tôi).","我们在这里吃饭。","Wǒmen zài zhèlǐ chīfàn.","Chúng ta ăn cơm ở đây."),
+W("这儿","zhèr","GIÁ NHI","ở đây; chỗ này","đại từ","dd","Đồng nghĩa 这里, nhưng mang khẩu ngữ giọng Bắc Kinh, đọc uốn lưỡi. 儿 không đọc thành âm riêng mà dính vào 这.","这儿有很多人。","Zhèr yǒu hěn duō rén.","Ở đây có rất nhiều người."),
+W("这些","zhèxiē","GIÁ TA","những cái này; các ... này","đại từ","np","Số nhiều của 这. Đã có 些 nên KHÔNG thêm lượng từ: nói 这些书, không nói 这些本书.","这些菜都很好吃。","Zhèxiē cài dōu hěn hǎochī.","Những món này đều rất ngon."),
+W("着","zhe","TRƯỚC","đang (trạng thái kéo dài)","trợ từ","np","Đặt sau động từ chỉ trạng thái duy trì: 开着门 (cửa đang mở). Khác 在 chỉ hành động đang diễn ra; 着 nhấn vào trạng thái tồn tại.","他坐着看书。","Tā zuòzhe kàn shū.","Anh ấy ngồi đọc sách."),
+W("真","zhēn","CHÂN","thật; thật là; quả là","pt","tt","Bộc lộ cảm thán chủ quan, thường có 啊 cuối câu: 真好啊！Khác 很 ở chỗ 真 không dùng để so sánh khách quan.","今天真冷！","Jīntiān zhēn lěng!","Hôm nay lạnh thật!"),
+W("真的","zhēn de","CHÂN ĐÍCH","thật; thật sự; thật vậy à","tt","tt","Dùng một mình 真的？để hỏi lại tỏ ý ngạc nhiên. Đặt trước động từ thì nghĩa là quả thật: 我真的不知道.","真的吗？我不知道。","Zhēn de ma? Wǒ bù zhīdào.","Thật à? Tôi không biết."),
+W("正","zhèng","CHÍNH","đúng lúc; đang; ngay ngắn","pt","np","Đứng trước động từ chỉ thời điểm đang xảy ra, hay đi với 呢 cuối câu. Cũng là tính từ nghĩa thẳng, ngay: 坐正 (ngồi ngay ngắn).","我正想给你打电话。","Wǒ zhèng xiǎng gěi nǐ dǎ diànhuà.","Tôi đang định gọi điện cho bạn."),
+W("正在","zhèngzài","CHÍNH TẠI","đang (tiến hành)","pt","np","Kết cấu: 正在 + động từ + 呢. Nhấn mạnh hành động đang tiếp diễn ngay lúc nói, mạnh hơn 在 dùng một mình.","他正在打电话呢。","Tā zhèngzài dǎ diànhuà ne.","Anh ấy đang gọi điện thoại."),
+W("知道","zhīdào","TRI ĐẠO","biết; hiểu rõ","đt","dt","Chỉ biết thông tin, sự việc; muốn nói biết làm gì đó phải dùng 会. Phủ định là 不知道, đọc nhẹ thành zhīdao.","我不知道他的名字。","Wǒ bù zhīdào tā de míngzi.","Tôi không biết tên anh ấy."),
+W("知识","zhīshi","TRI THỨC","kiến thức; tri thức","dt","hc","Danh từ trừu tượng, hay đi với 学 (学知识) hoặc lượng từ 些: 一些知识. Không dùng làm động từ như 'biết'.","读书能学到知识。","Dúshū néng xuédào zhīshi.","Đọc sách có thể học được kiến thức."),
+W("中","zhōng","TRUNG","giữa; trong; trung tâm","dt","dd","Đặt SAU danh từ để chỉ phạm vi: 家中 (trong nhà), 工作中 (trong lúc làm việc). Cũng là gốc của 中国, 中文, 中午.","他在工作中很认真。","Tā zài gōngzuò zhōng hěn rènzhēn.","Trong công việc anh ấy rất nghiêm túc."),
+W("中国","Zhōngguó","TRUNG QUỐC","Trung Quốc","dt","dd","Tên nước, viết hoa chữ cái đầu pinyin. Ghép: 中国人 (người Trung Quốc), 中国话 (tiếng Trung).","我想去中国学习。","Wǒ xiǎng qù Zhōngguó xuéxí.","Tôi muốn đi Trung Quốc học."),
+W("中间","zhōngjiān","TRUNG GIAN","ở giữa; khoảng giữa","dt","dd","Kết cấu hay gặp: A 和 B (的) 中间 — ở giữa A và B. Là từ chỉ nơi chốn nên đứng sau 在.","他坐在我们中间。","Tā zuò zài wǒmen zhōngjiān.","Anh ấy ngồi ở giữa chúng tôi."),
+W("中文","Zhōngwén","TRUNG VĂN","tiếng Trung; Trung văn","dt","hc","Nhấn vào cả nói và viết, dùng cho môn học: 学中文. Khẩu ngữ nói chuyện thường dùng 汉语 hoặc 说中文.","我学中文两年了。","Wǒ xué Zhōngwén liǎng nián le.","Tôi học tiếng Trung hai năm rồi."),
+W("中午","zhōngwǔ","TRUNG NGỌ","buổi trưa","dt","tg","Khoảng 11 giờ đến 1 giờ chiều, giữa 上午 và 下午. Đặt trước động từ: 中午吃饭, không nói 吃饭中午.","中午我们一起吃饭。","Zhōngwǔ wǒmen yìqǐ chīfàn.","Buổi trưa chúng ta cùng ăn cơm."),
+W("中学","zhōngxué","TRUNG HỌC","trường trung học; cấp hai cấp ba","dt","hc","Gồm 初中 và 高中. Đi với 上/在: 上中学 (học trung học). Đừng dịch nhầm 中学 thành 'học tiếng Trung'.","我弟弟在中学学习。","Wǒ dìdi zài zhōngxué xuéxí.","Em trai tôi học ở trường trung học."),
+W("中学生","zhōngxuéshēng","TRUNG HỌC SINH","học sinh trung học","dt","ng","Cấu tạo 中学 + 生 (người học). Cùng nhóm: 小学生 (học sinh tiểu học), 大学生 (sinh viên).","他是中学生，十五岁。","Tā shì zhōngxuéshēng, shíwǔ suì.","Cậu ấy là học sinh trung học, mười lăm tuổi."),
+W("重","zhòng","TRỌNG","nặng; nặng nề","tt","tt","Trái nghĩa 轻 (nhẹ). Hỏi cân nặng: 你有多重？Chữ này còn đọc chóng nghĩa là lặp lại (重来).","这个箱子很重。","Zhège xiāngzi hěn zhòng.","Cái vali này rất nặng."),
+W("重要","zhòngyào","TRỌNG YẾU","quan trọng","tt","tt","Tính từ hai âm tiết nên thường đi với 很/非常. Làm định ngữ phải thêm 的: 重要的事 (việc quan trọng).","这件事很重要。","Zhè jiàn shì hěn zhòngyào.","Việc này rất quan trọng."),
+W("住","zhù","TRÚ","ở; cư trú; sống tại","đt","dd","Sau 住 nói nơi chốn trực tiếp: 住北京 hoặc 住在北京. Hỏi nơi ở: 你住在哪儿？Khác 在 ở chỗ 住 nhấn vào việc cư trú lâu dài.","我住在学校里。","Wǒ zhù zài xuéxiào lǐ.","Tôi sống ở trong trường."),
+W("准备","zhǔnbèi","CHUẨN BỊ","chuẩn bị; định; dự định","đt","dt","Hai nghĩa: chuẩn bị đồ (准备饭) và dự định làm gì (准备去中国). Nghĩa thứ hai giống 打算.","我准备去中国工作。","Wǒ zhǔnbèi qù Zhōngguó gōngzuò.","Tôi dự định sang Trung Quốc làm việc."),
+W("桌子","zhuōzi","TRÁC TỬ","cái bàn","dt","dv","Lượng từ là 张: 一张桌子. 子 đọc nhẹ không dấu. Chỉ vị trí trên bàn nói 桌子上.","桌子上有一本书。","Zhuōzi shàng yǒu yì běn shū.","Trên bàn có một quyển sách."),
+W("字","zì","TỰ","chữ; chữ viết","dt","hc","Lượng từ là 个: 一个字. Chỉ đơn vị chữ vuông, khác 词 (từ). Hay đi với 写 (viết chữ), 认 (nhận mặt chữ).","这个字我不会写。","Zhège zì wǒ bú huì xiě.","Chữ này tôi không biết viết."),
+W("子","zi","TỬ","hậu tố danh từ; con","trợ từ","np","Hậu tố đọc nhẹ, gắn sau nhiều danh từ: 桌子, 儿子, 孩子. Đọc zǐ khi mang nghĩa gốc là con, hạt.","桌子和椅子都很新。","Zhuōzi hé yǐzi dōu hěn xīn.","Bàn và ghế đều rất mới."),
+W("走","zǒu","TẨU","đi; rời đi; bước","đt","dt","Nghĩa đi bộ và cả rời khỏi: 我走了 (tôi đi đây). Khác 去 ở chỗ 去 phải có điểm đến, còn 走 nhấn vào việc rời đi.","太晚了，我要走了。","Tài wǎn le, wǒ yào zǒu le.","Muộn quá rồi, tôi phải đi đây."),
+W("走路","zǒu lù","TẨU LỘ","đi bộ; cuốc bộ","đt","dd","Cụm động tân, có thể tách: 走了很多路. Nói phương tiện dùng 走路去: 我走路去学校 (tôi đi bộ tới trường).","我每天走路去学校。","Wǒ měi tiān zǒu lù qù xuéxiào.","Ngày nào tôi cũng đi bộ tới trường."),
+W("最","zuì","TỐI","nhất; ... nhất","pt","tt","Đặt trước tính từ hoặc động từ tâm lý để chỉ mức cao nhất: 最好, 最喜欢. Không dùng chung với 很 trong cùng một cụm.","我最喜欢中国菜。","Wǒ zuì xǐhuan Zhōngguó cài.","Tôi thích nhất món ăn Trung Quốc."),
+W("最好","zuìhǎo","TỐI HẢO","tốt nhất; hay nhất là nên","tt","tt","Vừa là tính từ (最好的朋友 - bạn thân nhất), vừa là phó từ khuyên nhủ đứng đầu câu: 你最好早点儿去.","你最好早点儿回家。","Nǐ zuìhǎo zǎo diǎnr huí jiā.","Bạn tốt nhất là về nhà sớm một chút."),
+W("最后","zuìhòu","TỐI HẬU","cuối cùng; sau cùng","dt","tg","Chỉ thứ tự hoặc thời điểm cuối, đứng đầu câu hoặc trước danh từ với 的: 最后一天. Trái nghĩa 最先, 首先.","最后我们一起唱歌。","Zuìhòu wǒmen yìqǐ chànggē.","Cuối cùng chúng tôi cùng nhau hát."),
+W("昨天","zuótiān","TẠC THIÊN","hôm qua","dt","tg","Từ chỉ thời gian đứng trước động từ: 昨天我去了. Tiếng Trung không chia thì, quá khứ thể hiện bằng 了 và từ chỉ thời gian.","昨天我去了他家。","Zuótiān wǒ qù le tā jiā.","Hôm qua tôi đã đến nhà anh ấy."),
+W("左","zuǒ","TẢ","trái; bên trái","dt","dd","Ít dùng một mình, thường ghép thành 左边 hoặc 左手 (tay trái). Trái nghĩa với 右 (phải).","请你向左看。","Qǐng nǐ xiàng zuǒ kàn.","Mời bạn nhìn sang bên trái."),
+W("左边","zuǒbian","TẢ BIÊN","bên trái; phía bên trái","dt","dd","Là từ chỉ nơi chốn, dùng sau 在/到 hoặc sau danh từ + 的: 我的左边 (bên trái tôi). 边 đọc nhẹ.","书店在学校的左边。","Shūdiàn zài xuéxiào de zuǒbian.","Hiệu sách ở bên trái trường học."),
+W("坐","zuò","TỌA","ngồi; đi (bằng phương tiện)","đt","dt","Ngoài nghĩa ngồi còn chỉ đi bằng xe, tàu, máy bay: 坐飞机, 坐车. Đi xe đạp, xe máy thì dùng 骑 chứ không dùng 坐.","请坐，喝杯茶。","Qǐng zuò, hē bēi chá.","Mời ngồi, uống chén trà."),
+W("坐下","zuòxia","TỌA HẠ","ngồi xuống","đt","dt","Động từ 坐 + bổ ngữ xu hướng 下, chỉ chuyển từ đứng sang ngồi. Lịch sự hơn thì nói 请坐下 hoặc 请坐.","请大家坐下。","Qǐng dàjiā zuòxia.","Mời mọi người ngồi xuống."),
+W("做","zuò","TÁC","làm; chế tạo; đảm nhiệm","đt","dt","Chỉ làm ra sản phẩm cụ thể (做饭, 做菜) hoặc làm nghề (做老师). Khác 干 mang tính khẩu ngữ; khác 作 dùng trong từ ghép sách vở.","妈妈在做饭呢。","Māma zài zuòfàn ne.","Mẹ đang nấu cơm."),
+];
+
+/* ============================================================
+   TRẠNG THÁI
+   ============================================================ */
+const KEY = "hsk1_hsk30_vn_v1";
+let known = new Set();
+try{
+  const raw = localStorage.getItem(KEY);
+  if(raw) known = new Set(JSON.parse(raw).known || []);
+}catch(e){ /* localStorage bị chặn — vẫn chạy được, chỉ không nhớ tiến độ */ }
+
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify({known:[...known]})); }catch(e){}
+}
+function isKnown(w){ return known.has(w.h + "|" + w.p); }
+function toggleKnown(w, val){
+  const k = w.h + "|" + w.p;
+  if(val === undefined) val = !known.has(k);
+  if(val) known.add(k); else known.delete(k);
+  save(); paintMeter(); paintGrid(); refreshDeckCount();
+}
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const longCls = w => w.h.length > 2 ? " is-long" : "";
+const shuffle = a => { const r=a.slice(); for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];} return r; };
+
+const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+function speak(text){
+  if(!("speechSynthesis" in window)) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "zh-CN"; u.rate = .82;
+    const v = speechSynthesis.getVoices().find(x => /^zh/i.test(x.lang));
+    if(v) u.voice = v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-say]");
+  if(b){ e.stopPropagation(); speak(b.getAttribute("data-say")); }
+});
+
+function cellHTML(w, cls){
+  return '<span class="cell ' + cls + longCls(w) + '"><span>' + esc(w.h) + '</span></span>';
+}
+
+/* ============================================================
+   THANH TIẾN ĐỘ
+   ============================================================ */
+function paintMeter(){
+  const n = WORDS.filter(isKnown).length;
+  $("#meterTxt").textContent = n + " / " + WORDS.length;
+  $("#meterFill").style.width = (WORDS.length ? n / WORDS.length * 100 : 0) + "%";
+}
+
+/* ============================================================
+   TAB
+   ============================================================ */
+const PANELS = {"tab-list":"p-list","tab-card":"p-card","tab-quiz":"p-quiz"};
+document.querySelectorAll(".tab").forEach(t => {
+  t.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(x => {
+      const on = x === t;
+      x.setAttribute("aria-selected", on ? "true" : "false");
+      $("#" + PANELS[x.id]).classList.toggle("hidden", !on);
+    });
+    if(t.id === "tab-card") renderFlash();
+    if(t.id === "tab-quiz") refreshPool();
+  });
+});
+
+/* ============================================================
+   1 · TỪ VỰNG
+   ============================================================ */
+let fCat = "all", fQuery = "";
+
+function buildCatChips(){
+  const box = $("#cats");
+  const mk = (k, label) => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = label;
+    b.setAttribute("aria-pressed", k === fCat ? "true" : "false");
+    b.addEventListener("click", () => {
+      fCat = k;
+      box.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed","false"));
+      b.setAttribute("aria-pressed","true");
+      paintGrid();
+    });
+    box.appendChild(b);
+  };
+  mk("all", "Tất cả");
+  Object.keys(CATS).forEach(k => {
+    if(WORDS.some(w => w.c === k)) mk(k, CATS[k]);
+  });
+}
+
+// bỏ dấu để gõ "yeu", "hoc sinh", "pengyou" vẫn tìm được
+const bare = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d");
+WORDS.forEach(w => { w._s = bare(w.p + " " + w.m + " " + w.hv); });
+
+function matches(w){
+  if(fCat !== "all" && w.c !== fCat) return false;
+  if(!fQuery) return true;
+  return w.h.includes(fQuery) || w._s.includes(bare(fQuery));
+}
+
+function paintGrid(){
+  const list = WORDS.filter(matches);
+  const grid = $("#grid");
+  grid.innerHTML = list.map((w) => {
+    const i = WORDS.indexOf(w);
+    return '<button class="word' + (isKnown(w) ? " is-known" : "") + '" data-i="' + i + '">'
+      + (isKnown(w) ? '<span class="word__dot" title="Đã thuộc"></span>' : "")
+      + cellHTML(w, "word__cell")
+      + '<span class="word__body">'
+        + '<span class="word__pin">' + esc(w.p) + '</span>'
+        + '<span class="word__mean">' + esc(w.m) + '</span>'
+      + '</span></button>';
+  }).join("");
+  $("#cnt").textContent = list.length + " từ";
+  $("#noHit").classList.toggle("hidden", list.length > 0);
+}
+
+$("#grid").addEventListener("click", e => {
+  const b = e.target.closest(".word");
+  if(b) openSheet(WORDS[+b.dataset.i]);
+});
+$("#q").addEventListener("input", e => { fQuery = e.target.value.trim(); paintGrid(); });
+
+/* ---------- hộp chi tiết ---------- */
+function openSheet(w){
+  const k = isKnown(w);
+  $("#sheetBox").innerHTML =
+    '<button class="sheet__close" id="sheetX" aria-label="Đóng">×</button>'
+    + '<div class="detail__head">'
+      + cellHTML(w, "detail__cell")
+      + '<div class="detail__meta">'
+        + '<div class="detail__pinrow"><span class="detail__pin">' + esc(w.p) + '</span>'
+        + '<button class="speak" data-say="' + esc(w.h) + '" aria-label="Nghe phát âm">' + SPK + '</button></div>'
+        + '<div class="hv">' + esc(w.hv) + '</div>'
+        + '<div class="detail__mean">' + esc(w.m) + '</div>'
+        + '<div class="detail__tags"><span class="tag">' + esc(w.t) + '</span><span class="tag">' + esc(CATS[w.c] || "") + '</span></div>'
+      + '</div>'
+    + '</div>'
+    + '<div class="block"><div class="block__lab">Cách dùng</div><p style="margin:0">' + esc(w.u) + '</p></div>'
+    + '<div class="block"><div class="block__lab">Ví dụ</div>'
+      + '<div class="ex"><div class="ex__h">' + esc(w.eh)
+      + ' <button class="speak" data-say="' + esc(w.eh) + '" aria-label="Nghe câu ví dụ" style="vertical-align:middle">' + SPK + '</button></div>'
+      + '<div class="ex__p">' + esc(w.ep) + '</div><div class="ex__v">' + esc(w.ev) + '</div></div>'
+    + '</div>'
+    + '<div class="sheet__foot">'
+      + '<button class="btn ' + (k ? "" : "btn--primary") + '" id="sheetKnow">' + (k ? "Bỏ đánh dấu đã thuộc" : "Đánh dấu đã thuộc") + '</button>'
+      + '<button class="btn btn--ghost" id="sheetClose2">Đóng</button>'
+    + '</div>';
+
+  $("#sheet").classList.remove("hidden");
+  $("#sheetX").addEventListener("click", closeSheet);
+  $("#sheetClose2").addEventListener("click", closeSheet);
+  $("#sheetKnow").addEventListener("click", () => { toggleKnown(w); openSheet(w); });
+  $("#sheetX").focus();
+}
+function closeSheet(){ $("#sheet").classList.add("hidden"); }
+$("#sheetScrim").addEventListener("click", closeSheet);
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeSheet(); });
+
+/* ============================================================
+   2 · THẺ GHI NHỚ
+   ============================================================ */
+let deckScope = "unknown", deck = [], di = 0, flipped = false;
+
+function deckPool(){
+  if(deckScope === "all") return WORDS;
+  if(deckScope === "unknown") return WORDS.filter(w => !isKnown(w));
+  if(deckScope === "known") return WORDS.filter(isKnown);
+  return WORDS.filter(w => w.c === deckScope);
+}
+function buildDeck(){
+  deck = shuffle(deckPool()); di = 0; flipped = false;
+}
+function refreshDeckCount(){
+  if(!deck.length) return;
+  $("#deckCnt").textContent = (di + 1) + " / " + deck.length;
+}
+function renderFlash(){
+  if(!deck.length) buildDeck();
+  const empty = deck.length === 0;
+  $("#deckMain").classList.toggle("hidden", empty);
+  $("#deckDone").classList.toggle("hidden", !empty);
+  if(empty){ $("#deckCnt").textContent = "0 từ"; return; }
+
+  if(di >= deck.length) di = 0;
+  if(di < 0) di = deck.length - 1;
+  const w = deck[di];
+  $("#deckCnt").textContent = (di + 1) + " / " + deck.length;
+
+  $("#flash").innerHTML = !flipped
+    ? cellHTML(w, "flash__cell")
+      + '<button class="speak" data-say="' + esc(w.h) + '" aria-label="Nghe phát âm">' + SPK + '</button>'
+      + '<p class="flash__hint">Nhấn vào thẻ để xem nghĩa</p>'
+    : '<div class="flash__back">'
+      + '<div class="detail__pinrow"><span class="detail__pin">' + esc(w.p) + '</span>'
+      + '<button class="speak" data-say="' + esc(w.h) + '" aria-label="Nghe phát âm">' + SPK + '</button></div>'
+      + '<div class="hv">' + esc(w.hv) + '</div>'
+      + '<div class="flash__mean">' + esc(w.m) + '</div>'
+      + '<div class="flash__use">' + esc(w.u) + '</div>'
+      + '<div class="ex flash__ex"><div class="ex__h">' + esc(w.eh) + '</div>'
+      + '<div class="ex__p">' + esc(w.ep) + '</div><div class="ex__v">' + esc(w.ev) + '</div></div>'
+      + '</div>';
+}
+function flip(){ flipped = !flipped; renderFlash(); }
+function go(n){ di += n; flipped = false; renderFlash(); }
+
+$("#flash").addEventListener("click", flip);
+$("#fNext").addEventListener("click", () => go(1));
+$("#fPrev").addEventListener("click", () => go(-1));
+$("#fLater").addEventListener("click", () => { toggleKnown(deck[di], false); go(1); });
+$("#fKnow").addEventListener("click", () => { toggleKnown(deck[di], true); go(1); });
+$("#deckReset").addEventListener("click", () => { deckScope = "all"; syncDeckChips(); buildDeck(); renderFlash(); });
+
+document.addEventListener("keydown", e => {
+  if($("#p-card").classList.contains("hidden")) return;
+  if(!$("#sheet").classList.contains("hidden")) return;
+  if(e.target.tagName === "INPUT") return;
+  if(e.code === "Space"){ e.preventDefault(); flip(); }
+  else if(e.key === "ArrowRight") go(1);
+  else if(e.key === "ArrowLeft") go(-1);
+  else if(e.key === "k" || e.key === "K"){ toggleKnown(deck[di], true); go(1); }
+});
+
+function syncDeckChips(){
+  $("#deckScope").querySelectorAll(".chip").forEach(c =>
+    c.setAttribute("aria-pressed", c.dataset.k === deckScope ? "true" : "false"));
+}
+function buildDeckChips(){
+  const box = $("#deckScope");
+  const opts = [["unknown","Chưa thuộc"],["all","Tất cả"],["known","Đã thuộc"]];
+  Object.keys(CATS).forEach(k => { if(WORDS.some(w => w.c === k)) opts.push([k, CATS[k]]); });
+  box.innerHTML = opts.map(([k,l]) =>
+    '<button class="chip" data-k="' + k + '" aria-pressed="' + (k===deckScope) + '">' + esc(l) + '</button>').join("");
+  box.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if(!b) return;
+    deckScope = b.dataset.k; syncDeckChips(); buildDeck(); renderFlash();
+  });
+}
+
+/* ============================================================
+   3 · KIỂM TRA
+   ============================================================ */
+const MODES = {
+  h2m:{lab:"Chữ Hán → Nghĩa"},
+  m2h:{lab:"Nghĩa → Chữ Hán"},
+  p2h:{lab:"Pinyin → Chữ Hán"},
+  h2p:{lab:"Chữ Hán → Pinyin"},
+  au:{lab:"Nghe → Chữ Hán"}
+};
+let qMode = "h2m", qScope = "all", qCat = "all", qLen = 10;
+let quiz = [], qi = 0, qRight = 0, wrongs = [], answered = false;
+
+function chipGroup(sel, opts, get, set){
+  const box = $(sel);
+  box.innerHTML = opts.map(([k,l]) =>
+    '<button class="chip" data-k="' + k + '" aria-pressed="' + (k === get()) + '">' + esc(l) + '</button>').join("");
+  box.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if(!b) return;
+    set(b.dataset.k);
+    box.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b ? "true":"false"));
+    refreshPool();
+  });
+}
+function quizPool(){
+  let p = WORDS;
+  if(qScope === "unknown") p = p.filter(w => !isKnown(w));
+  if(qScope === "known") p = p.filter(isKnown);
+  if(qCat !== "all") p = p.filter(w => w.c === qCat);
+  return p;
+}
+function refreshPool(){
+  const n = quizPool().length;
+  $("#qPool").textContent = n + " từ trong phạm vi này";
+  $("#qStart").disabled = n < 4;
+  if(n < 4) $("#qPool").textContent = "Cần ít nhất 4 từ để tạo câu hỏi (hiện có " + n + ")";
+}
+
+function buildQuizChips(){
+  chipGroup("#qMode", Object.keys(MODES).map(k => [k, MODES[k].lab]), () => qMode, v => qMode = v);
+  chipGroup("#qScope", [["all","Tất cả"],["unknown","Chưa thuộc"],["known","Đã thuộc"]], () => qScope, v => qScope = v);
+  const cats = [["all","Mọi chủ đề"]];
+  Object.keys(CATS).forEach(k => { if(WORDS.some(w => w.c === k)) cats.push([k, CATS[k]]); });
+  chipGroup("#qCat", cats, () => qCat, v => qCat = v);
+  chipGroup("#qLen", [["10","10 câu"],["20","20 câu"],["30","30 câu"],["0","Toàn bộ"]], () => String(qLen), v => qLen = +v);
+}
+
+function startQuiz(){
+  const pool = quizPool();
+  const n = qLen === 0 ? pool.length : Math.min(qLen, pool.length);
+  quiz = shuffle(pool).slice(0, n);
+  qi = 0; qRight = 0; wrongs = [];
+  $("#qSetup").classList.add("hidden");
+  $("#qDone").classList.add("hidden");
+  $("#qRun").classList.remove("hidden");
+  renderQ();
+}
+
+// Mỗi dạng câu hỏi có một trường làm đề bài và một trường làm đáp án. Phương án
+// nhiễu phải khác cả hai, nếu không câu hỏi sẽ có hai đáp án cùng đúng — ví dụ
+// 他 và 她 cùng đọc tā, 的 và 地 cùng đọc de, 星期日 và 星期天 cùng nghĩa chủ nhật.
+const QKEYS = { h2m:["h","m"], h2p:["h","p"], m2h:["m","h"], p2h:["p","h"], au:["p","h"] };
+
+function optionsFor(w){
+  const [pk, ak] = QKEYS[qMode];
+  const used = new Set([w[ak]]);
+  const others = [];
+  for(const x of shuffle(WORDS)){
+    if(others.length === 3) break;
+    // khác đề bài và khác đáp án của từ đúng, đồng thời khác cả các phương án đã chọn
+    if(x === w || x[pk] === w[pk] || used.has(x[ak])) continue;
+    used.add(x[ak]);
+    others.push(x);
+  }
+  return shuffle([w, ...others]);
+}
+
+function renderQ(){
+  answered = false;
+  const w = quiz[qi];
+  const opts = optionsFor(w);
+
+  $("#qNum").textContent = "Câu " + (qi + 1) + "/" + quiz.length;
+  $("#qScore").textContent = "Đúng " + qRight;
+  $("#qFill").style.width = (qi / quiz.length * 100) + "%";
+  $("#qVerdict").textContent = "";
+  $("#qVerdict").className = "verdict";
+  $("#qNext").classList.add("hidden");
+
+  const P = $("#qPrompt");
+  if(qMode === "h2m" || qMode === "h2p"){
+    P.innerHTML = '<span class="qprompt__lab">' + (qMode === "h2m" ? "Từ này nghĩa là gì?" : "Từ này đọc thế nào?") + '</span>'
+      + cellHTML(w, "qprompt__cell")
+      + '<button class="speak" data-say="' + esc(w.h) + '" aria-label="Nghe phát âm">' + SPK + '</button>';
+  } else if(qMode === "m2h"){
+    P.innerHTML = '<span class="qprompt__lab">Chọn chữ Hán đúng</span><span class="qprompt__text">' + esc(w.m) + '</span>';
+  } else if(qMode === "p2h"){
+    P.innerHTML = '<span class="qprompt__lab">Chọn chữ Hán đúng</span><span class="qprompt__pin">' + esc(w.p) + '</span>';
+  } else {
+    P.innerHTML = '<span class="qprompt__lab">Nghe và chọn chữ Hán đúng</span>'
+      + '<button class="btn" data-say="' + esc(w.h) + '" style="display:flex;align-items:center;gap:8px">' + SPK + ' Nghe lại</button>'
+      + '<span class="flash__hint">Cần trình duyệt hỗ trợ đọc tiếng Trung</span>';
+    speak(w.h);
+  }
+
+  const label = o => {
+    if(qMode === "h2m") return esc(o.m);
+    if(qMode === "h2p") return '<span class="pin">' + esc(o.p) + '</span>';
+    // Nghĩa → Hán tự thì kèm pinyin cho dễ đọc. Còn Pinyin → Hán tự và Nghe → Hán tự
+    // phải giấu pinyin, nếu không đáp án lộ ngay trên phương án.
+    const hint = qMode === "m2h" ? ' <span class="muted" style="font-size:.8125rem">' + esc(o.p) + '</span>' : "";
+    return '<span class="han">' + esc(o.h) + '</span>' + hint;
+  };
+  $("#qOpts").innerHTML = opts.map((o, i) =>
+    '<button class="opt" data-i="' + WORDS.indexOf(o) + '">'
+    + '<span class="opt__key">' + (i + 1) + '</span>'
+    + '<span class="opt__txt">' + label(o) + '</span></button>').join("");
+}
+
+$("#qOpts").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if(!b || answered) return;
+  answer(WORDS[+b.dataset.i], b);
+});
+
+function answer(picked, btn){
+  answered = true;
+  const w = quiz[qi];
+  const ok = picked === w;
+  const all = [...$("#qOpts").querySelectorAll(".opt")];
+  all.forEach(x => {
+    x.disabled = true;
+    if(WORDS[+x.dataset.i] === w) x.classList.add("is-right");
+  });
+  if(ok){
+    qRight++;
+    $("#qVerdict").textContent = "Chính xác — " + w.h + " " + w.p + " · " + w.hv;
+    $("#qVerdict").className = "verdict verdict--ok";
+  }else{
+    btn.classList.add("is-wrong");
+    wrongs.push({w, picked});
+    $("#qVerdict").textContent = "Đáp án đúng: " + w.h + " " + w.p + " — " + w.m;
+    $("#qVerdict").className = "verdict verdict--no";
+  }
+  $("#qScore").textContent = "Đúng " + qRight;
+  $("#qNext").classList.remove("hidden");
+  $("#qNext").textContent = qi === quiz.length - 1 ? "Xem kết quả →" : "Câu tiếp →";
+  $("#qNext").focus();
+}
+
+$("#qNext").addEventListener("click", () => {
+  if(qi === quiz.length - 1) finish(); else { qi++; renderQ(); }
+});
+$("#qStart").addEventListener("click", startQuiz);
+
+document.addEventListener("keydown", e => {
+  if($("#p-quiz").classList.contains("hidden")) return;
+  if($("#qRun").classList.contains("hidden")) return;
+  if(e.key >= "1" && e.key <= "4" && !answered){
+    const b = $("#qOpts").querySelectorAll(".opt")[+e.key - 1];
+    if(b) b.click();
+  }else if(e.key === "Enter" && answered){ $("#qNext").click(); }
+});
+
+function finish(){
+  const pct = Math.round(qRight / quiz.length * 100);
+  const seal = pct >= 90 ? "优秀" : pct >= 75 ? "良好" : pct >= 60 ? "合格" : "加油";
+  const note = pct >= 90 ? "Xuất sắc — bạn nắm rất chắc phần này."
+    : pct >= 75 ? "Khá tốt. Ôn lại vài từ dưới đây là ổn."
+    : pct >= 60 ? "Đạt. Nên ôn lại các từ sai rồi kiểm tra lần nữa."
+    : "Chưa vững. Hãy quay lại phần Thẻ ghi nhớ trước khi kiểm tra lại.";
+
+  $("#qRun").classList.add("hidden");
+  $("#qDone").classList.remove("hidden");
+  $("#qDone").innerHTML =
+    '<div class="score">'
+      + '<div class="score__seal">' + seal + '</div>'
+      + '<div class="score__num">' + qRight + "/" + quiz.length + '</div>'
+      + '<div class="score__lab">' + pct + '% · ' + esc(note) + '</div>'
+      + '<div class="sheet__foot" style="justify-content:center">'
+        + '<button class="btn btn--primary" id="qAgain">Làm lại</button>'
+        + (wrongs.length ? '<button class="btn" id="qDrill">Ôn ' + wrongs.length + ' từ sai bằng thẻ</button>' : "")
+        + '<button class="btn btn--ghost" id="qBack">Đổi cài đặt</button>'
+      + '</div>'
+    + '</div>'
+    + (wrongs.length ? '<div class="review"><div class="block__lab">Những từ cần xem lại</div>'
+        + wrongs.map(x =>
+          '<div class="review__item">' + cellHTML(x.w, "review__cell")
+          + '<div style="min-width:0"><div><b>' + esc(x.w.p) + '</b> · <span class="hv">' + esc(x.w.hv) + '</span></div>'
+          + '<div>' + esc(x.w.m) + '</div>'
+          + '<div class="muted" style="font-size:.8125rem">Bạn chọn: ' + esc(x.picked.m) + '</div></div></div>').join("")
+      + '</div>' : "");
+
+  $("#qAgain").addEventListener("click", startQuiz);
+  $("#qBack").addEventListener("click", () => {
+    $("#qDone").classList.add("hidden"); $("#qSetup").classList.remove("hidden"); refreshPool();
+  });
+  const drill = $("#qDrill");
+  if(drill) drill.addEventListener("click", () => {
+    deck = shuffle(wrongs.map(x => x.w)); di = 0; flipped = false;
+    $("#tab-card").click();
+    renderFlash();
+  });
+}
+
+/* ============================================================
+   KHỞI ĐỘNG
+   ============================================================ */
+buildCatChips();
+buildDeckChips();
+buildQuizChips();
+paintMeter();
+paintGrid();
+refreshPool();
+if("speechSynthesis" in window) speechSynthesis.getVoices();
+</script>
+
+</body>
+</html>
